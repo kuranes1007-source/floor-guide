@@ -718,85 +718,38 @@ main.walking #walkHead{
  #journey #allSteps svg{display:none}
 }
 
-#walkHead #lost{background:transparent;color:var(--b);padding:0 5px;height:44px;font-size:15px;font-weight:700}
-#walkHead strong{min-width:0;line-height:1.25;overflow-wrap:anywhere}
-#journey #landmark{display:flex;position:relative;justify-content:center;align-items:stretch;height:clamp(119px,18dvh,162px);margin:0 0 10px;gap:9px}
-#journey #landmark[hidden]{display:none}
-#landmark button{position:relative;display:flex;flex-direction:column;flex:1;min-width:0;max-width:55%;height:100%;overflow:hidden;margin:0;gap:0;padding:0;border:1px solid #ccd5e3;border-radius:9px;background:#eef2ff;color:var(--ink);cursor:zoom-in}
-#landmark button:hover,#landmark button:focus-visible{outline:2px solid var(--b)}
-#landmark img{display:block;width:100%;min-height:0;flex:1;object-fit:contain;background:#e4eaf3}
-#landmark span{font-size:14px;font-weight:650;line-height:27px}
-#landmark small{position:absolute;left:4px;top:4px;border-radius:4px;padding:2px 5px;font-size:11px;line-height:15px;font-weight:600;background:#142449db;color:white}
-#landmark button:after{content:"⛶";position:absolute;right:4px;top:4px;background:#142449c7;color:white;font:16px/19px sans-serif;border-radius:4px;width:20px}
-#look{width:min(640px,94vw);max-height:90dvh}
-.lookBar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px 8px 16px;font-size:18px;border-bottom:1px solid #d9dfed}
-#closeLook{width:44px;height:44px;border-radius:9px;background:#edf1ff;color:var(--ink);flex:none}
-#lookContent{overflow-y:auto;overscroll-behavior:contain;padding:14px;display:grid;grid-template-columns:100%;gap:12px}
-#lookContent p{margin:0;color:#38496a;font-size:16px;line-height:1.55}
-#lookContent p+p{font-size:14px}
-#lookContent>img{display:block;width:100%;border-radius:9px;max-height:58dvh;object-fit:contain;background:#eef3ff}
-#lookContent>button,#lookContent>select{border:1.5px solid var(--ink);border-radius:8px;min-height:48px;font-size:16px;padding:8px 10px;background:#fff;color:var(--ink);width:100%;white-space:normal}
-#lookContent>button:first-of-type{background:var(--b);font-weight:bold;color:white}
-#sceneGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(134px,45%),1fr));gap:12px}
-#sceneGrid button{display:block;overflow:hidden;border-radius:10px;border:1px solid #b6c2df;background:white;color:var(--ink);font-size:15px;padding:0 0 9px;font-weight:bold}
-#sceneGrid button:focus-visible,#sceneGrid button:hover{outline:2px solid var(--b)}
-#sceneGrid img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;margin-bottom:8px}
-@media(min-width:500px) and (min-height:700px){
- #journey.hasScene #landmark{position:absolute;width:43%;height:calc(100% - 108px);left:14px;top:32px;gap:5px}
- #journey.hasScene .instruction,#journey.hasScene #upNext{margin-left:46%}
- #journey.hasScene .instruction{min-height:84px;gap:9px}
- #journey.hasScene #arrow{width:40px;height:40px;flex:none}
- #journey.hasScene #arrow svg{width:26px;height:26px}
- #journey.hasScene .instruction b{font-size:18px}
- #journey.hasScene #detail{font-size:14px}
- #landmark span{font-size:12px;line-height:16px;padding:4px 0;white-space:normal}
+#changeStart,#route #changeEnd{display:none}
+#route{display:flex;align-items:center;gap:8px}
+#route #steps p{max-width:345px}
+#route #clear,#route #swap{flex:none}
+#motion{z-index:1}
+#labels{z-index:2}
+#recenter{height:44px;font-weight:650;border-radius:10px;color:var(--b);top:max(12px,env(safe-area-inset-top))}
+@media(max-width:800px),(min-width:590px) and (max-width:960px) and (max-height:530px){
+ .routing:not(.expanded) aside,.routing.expanded #route,.routing.expanded #recenter{display:none}
+ .routing:not(.expanded) main{width:100%;height:100%}
+ .routing #route{position:absolute;inset:auto auto max(12px,env(safe-area-inset-bottom)) 50%;transform:translateX(-50%);width:min(470px,calc(100% - 24px));max-width:none;padding:7px;gap:2px;display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1.05fr) 44px 40px;align-items:center}
+ #route #steps{display:none}
+ .routing #route #changeStart,.routing #route #changeEnd{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:1px;padding:3px 6px;min-width:0;height:52px;border-radius:8px;cursor:pointer;text-align:left;background:#f0f3fe;grid-area:auto}
+ #route #changeEnd b,#routeOrigin{display:block;font:700 16px/1.45 "Microsoft YaHei",sans-serif;appearance:none;width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #changeStart span,#changeEnd span{display:flex;align-items:center;font-size:12px;line-height:17px;color:var(--b);font-weight:600}
+ #changeEnd span{color:#bc3916}
+ #changeStart span:after,#changeEnd span:after{content:"";margin-left:6px;width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-1px) rotate(45deg)}
+ .routing #route #swap,.routing #route #clear{grid-area:auto;height:44px;width:42px;padding:0;border:0}
+ .routing #route #inspect{grid-area:auto;padding:0;background:var(--b);color:white;font-size:14px;border:none;height:44px}
+ .routing #route #clear,.routing #route #swap{width:40px}
+ .routing #route #changeEnd{margin-right:3px}
 }
-@media(max-width:359px){#landmark span{font-size:12px}}
-@media(max-width:374px),(max-height:530px){
- main.walking #walkHead{gap:3px}
- #walkHead #lost,#walkHead #walkMap{font-size:14px;height:40px;padding:0 6px}
- #walkHead #walkMap svg{display:none}
- #walkHead strong{font-size:15px}
+@media(max-width:370px){
+ .routing #route{padding:4px;width:calc(100% - 12px);gap:0;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr) 40px 36px}
+ #route #changeEnd b,#routeOrigin{font-size:14px}
+ .routing #route #clear,.routing #route #swap{width:36px}
+ .routing #route #changeStart,.routing #route #changeEnd{padding:2px 3px}
 }
-@media(max-height:699px){
- #journey.hasScene #landmark{position:absolute;width:83px;height:calc(100% - 96px);max-height:127px;top:25px;left:10px;flex-direction:column;gap:4px}
- #journey.hasScene #landmark button{max-width:none;width:100%;min-height:0}
- #journey.hasScene .instruction,#journey.hasScene #upNext{margin-left:90px}
- #journey.hasScene .instruction{min-height:66px}
- #journey.hasScene #arrow,#landmark span,#landmark button:after{display:none}
- #landmark small{font-size:10px;line-height:13px;top:1px;left:1px;padding:0 3px}
- #journey.hasScene .instruction b{font-size:17px}
- #journey.hasScene #detail{font-size:14px}
- #journey.hasScene #upNext{font-size:12px;gap:4px}
- #journey.hasScene #upNext span:first-child:before{display:none}
- #journey.hasScene:has(#upNext[hidden]) .instruction{min-height:96px}
- #journey.hasScene:has(#upNext[hidden]) #landmark{max-height:96px}
-}
-@media(max-height:530px){
- #journey.hasScene #landmark{top:20px;left:8px;width:68px;height:calc(100% - 85px);max-height:108px}
- #journey.hasScene .instruction,#journey.hasScene #upNext{margin-left:74px}
- #journey.hasScene .instruction{min-height:58px}
- #journey.hasScene .instruction b{font-size:16px}
- #walkHead #lost,#walkHead #walkMap{padding:0 3px;font-size:13px}
- main.walking #leave{width:32px}
-}
-
-@media(min-width:590px) and (max-height:530px){
- #journey.hasScene:has(#upNext[hidden]) #landmark{position:static;flex-direction:row;width:100%;max-height:clamp(74px,30dvh,120px);margin:4px auto;flex:none}
- #journey.hasScene:has(#upNext[hidden]) .instruction{min-height:min-content;margin:4px 0}
-}
-@media(max-height:350px){
- #journey.hasScene:has(#upNext[hidden]) #landmark{max-height:65px}
-}
-#sceneGrid button.textOnly{min-height:52px;padding:10px 6px}
 </style></head><body>
 <aside>
 <header><svg class="brand" viewBox="0 0 48 48" aria-hidden="true" shape-rendering="crispEdges"><path fill="#111833" d="M0 0h48v48H0z"/><path fill="#ff6048" d="M2 2h21v21H2z"/><path fill="#55d9ff" d="M25 2h21v21H25z"/><path fill="#5046ee" d="M2 25h21v21H2z"/><path fill="#ffe036" d="M25 25h21v21H25z"/><path fill="white" id="eyes" d="M7 6h5v6H7zm8 0h5v6h-5zm14 0h5v6h-5zm8 0h5v6h-5zM7 29h5v6H7zm8 0h5v6h-5zm14 0h5v6h-5zm8 0h5v6h-5z"/><path fill="#111833" d="M9 6h3v3H9zm8 0h3v3h-3zM31 6h3v3h-3zm8 0h3v3h-3zM9 29h3v3H9zm8 0h3v3h-3zm14 0h3v3h-3zm8 0h3v3h-3z"/></svg><div>空间导览<small>SPACE GUIDE</small></div><svg class="trail" viewBox="0 0 96 80" aria-hidden="true" shape-rendering="crispEdges"><path d="M8 80V56h26V33h30" stroke="#92bcff" stroke-width="2" stroke-dasharray="4 5"/><path d="M48 26h12v-6h23v23h-6v12h-6V43h-6v6h-6v6h-6v-6h-6v-6h6v-6h6v-5H48z" fill="#101838" transform="translate(2 3)"/><path d="M50 22h29v29h-7V34h-6v6h-6v6h-6v6h-6v-6h-5v-5h6v-6h6v-6h-5z" fill="#dcff3c"/><path fill="#62dcff" d="M16 10h4v5h5v4h-5v5h-4v-5h-5v-4h5zM60 62h4v4h-4z"/><path fill="white" d="M29 51h10v10H29zM81 8h4v4h-4z"/></svg></header>
-<nav id="walkRail" aria-label="路线步骤">
- <div class="railTitle"><small>步行指引</small><b id="railDest"></b></div>
- <div id="railSteps"></div>
 
-</nav>
 <div class="finder">
 <button id="directory" aria-expanded="false" aria-controls="list">全部地点</button>
 <label id="searchBox"><i data-i="search"></i><input type="search" id="search" aria-label="查找地点" placeholder="你要去哪里？" autocomplete="off"><kbd>/</kbd></label>
@@ -817,30 +770,16 @@ main.walking #walkHead{
 <button id="north" title="对齐原平面图方向" aria-label="对齐原平面图方向"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1 18 15 12 12 6 15Z"/><path stroke="none" fill="#b6c4d9" d="M12 14 18 17 12 23 6 17Z"/></svg></button></div>
 <div id="tools" class="card"><button id="plus" title="放大" aria-label="放大"><i data-i="plus"></i></button><button id="minus" title="缩小" aria-label="缩小"><i data-i="minus"></i></button><button id="fit" title="重置视角" aria-label="重置视角"><i data-i="fit"></i></button></div>
 <div id="help">拖动旋转　·　右键拖动平移　·　滚轮缩放　·　点击地点查看路线</div>
-<div id="route" class="card" hidden aria-live="polite"><div id="steps"></div><button id="swap" title="交换起终点" aria-label="交换起终点"><i data-i="swap"></i></button><button id="outline"><i data-i="turns"></i><span>看步骤</span></button><button id="inspect">近看</button><button id="directions">分步指引</button><button id="clear" aria-label="清除路线" title="清除路线"><i data-i="close"></i></button></div><div id="mob">拖动地图 · 双指缩放</div>
-<div id="walkHead">
-<button id="leave" aria-label="退出指引，返回地图"><i data-i="close"></i></button>
-<strong id="destination"></strong>
-<button id="lost">找不到？</button>
-<button id="walkMap"><i data-i="plan"></i>全程</button>
+<div id="route" class="card" hidden aria-live="polite">
+<div id="steps"></div>
+<label id="changeStart"><span>起点</span><select id="routeOrigin" aria-label="更换起点"></select></label>
+<button id="swap" title="交换起终点" aria-label="交换起终点"><i data-i="swap"></i></button>
+<button id="changeEnd" aria-label="更换终点"><span>终点</span><b></b></button>
+<button id="inspect">近看</button>
+<button id="clear" aria-label="清除路线" title="清除路线"><i data-i="close"></i></button>
 </div>
-<button id="recenter" hidden><i data-i="fit"></i>回到路线</button>
-<section class="card" id="journey" hidden aria-live="polite">
-<progress id="progress" max="1" value="0"></progress>
-<div id="landmark" hidden aria-label="按行走顺序查看图片"></div>
-<div class="instruction"><div id="arrow"></div><div><b id="cue"></b><p id="detail"></p></div></div>
-<div id="upNext"><span>下一步</span><span id="nextCue"></span></div>
-<nav><button id="allSteps" aria-label="查看步骤"><i data-i="turns"></i><span id="legCount"></span></button><button id="prevLeg">上一步</button><button id="nextLeg">下一步</button></nav>
-</section>
+<button id="recenter" hidden><i data-i="fit"></i>全程</button>
 </main>
-<dialog id="look" aria-labelledby="lookTitle">
- <div class="lookBar"><strong id="lookTitle"></strong><button id="closeLook" aria-label="关闭"><i data-i="close"></i></button></div>
- <div id="lookContent"></div>
-</dialog>
-<dialog id="itinerary" aria-labelledby="routeTitle">
- <div class="sheetTitle"><div><small>路线步骤</small><b id="routeTitle"></b></div><button id="dismiss" aria-label="关闭步骤清单"><i data-i="close"></i></button></div>
- <div id="legList"></div>
-</dialog>
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
  * @license
@@ -1580,415 +1519,13 @@ batchRoot.position.copy(root.position);scene.add(batchRoot);
 
 
 
-const sceneFiles={"entry":"entry.png","door":"door.png","through":"through.png","redAisle":"redAisle.png","toGlass":"toGlass.png","glass":"glass.png","arches":"arches.png","print":"print.png","bays":"bays.png","tiles":"tiles.png","atPods":"atPods.png","bench":"bench.png","toCats":"toCats.png","timeline":"timeline.png","fromWall":"fromWall.png","byHall":"byHall.png","byDesk":"byDesk.png","end":"end.png","history":"history.png","cats":"cats.png","notes":"notes.png"};
-// Keep the recognition gallery separate from the ordered approach views.
-// A venue photo may be useful for identification from either side, but should
-// only guide a walk in the direction of the camera.
-const scenes={
- o1:'red',meeting:'glass',arches:'arches',print:'print',bench:'bench',history:'history',
- lounge:'lounge',cats:'cats',lift2:'lift',notes:'notes',reading:'wood',pantry:'pantry',
- pods:'pods',garden:'garden',relax:'relax',show:'hall',entry:'entry'
-};
-const approaches=[
- ['entry foyer',['entry','穿过蓝色门框'],['door','玻璃门在左侧']],
- ['foyer sw',['through','左转穿过玻璃门'],['redAisle','红柜前的路口']],
- ['sw cross',['toGlass','朝玻璃墙走'],['glass','玻璃墙上的四色方块']],
- ['cross print',['arches','先经过绿植桌'],['print','右边的打印机']],
- ['print se',['bays','沿左侧拱门走'],['tiles','地上的彩色数字格']],
- ['se bench',['atPods','白色小舱在左边'],['bench','环形座椅在右边']],
- ['bench history',['toCats','右手边的猫屋'],['timeline','右侧黑色展墙']],
- ['history fork',['fromWall','沿左侧玻璃窗走'],['byHall','路演厅在右边']],
- ['fork checkin',['byDesk','经过蓝黄柱'],['end','蓝柜后第一排']]
-];
-// Match directed edges rather than landmark names, including shorter walks
-// starting midway through a leg. Do not borrow a shot from the return route.
-const edgeViews={
- 'entry:threshold':['entry','穿过蓝色门框'],'threshold:foyer':['door','玻璃门在左侧'],
- 'cross:greenTable':['arches','绿植桌和拱门'],'greenTable:print':['print','右边的打印机'],
- 'print:arches':['bays','沿左侧拱门走'],'arches:se':['tiles','地上的彩色数字格'],
- 'se:nook':['atPods','白色小舱在左边'],'stairs:bench':['bench','环形座椅在右边'],
- 'bench:cats':['toCats','右手边的猫屋'],'wc2:history':['timeline','右侧黑色展墙'],
- 'history:east':['fromWall','沿左侧玻璃窗走'],'east:fork':['byHall','路演厅在右边'],
- 'east:history':['history','左侧黑色展墙'],'wc2:cats':['cats','左手边的猫屋'],
- 'ne:officeBend':['byDesk','经过蓝黄柱'],'officeBend:counterEnd':['end','前方的蓝柜'],
- 'wc1:notes':['notes','右侧留言墙']
-};
-const departure={
- 'bench:cats':'往木制猫屋那边走','bench:stairs':'朝白色小舱走',
- 'print:arches':'朝 04 号拱门走','print:greenTable':'朝绿植桌和弧形玻璃墙走',
- 'history:east':'朝双电梯走','history:wc2':'朝环形座椅走',
- 'pods:stairs':'朝环形座椅走','pods:nook':'朝彩色数字格走',
- 'cats:wc2':'朝蓝色走廊走','cats:bench':'朝蓝色环形座椅走',
- 'lift2:east':'从电梯前走向主过道','meeting:hallway':'从会议室门口走到过道',
- 'arches:se':'朝 04 号拱门走','arches:print':'朝打印机走',
- 'notes:wc1':'朝卫生间走','notes:west':'朝黑色方柱走'
-};
-function confirmation(leg){
- const name={foyer:'玻璃门前',sw:'红柜前路口',cross:'玻璃墙旁',print:'打印机旁',se:'数字格旁',bench:'蓝椅旁',wc2:'卫生间旁',fork:'路演厅外',history:'展墙旁',pods:'白色小舱旁'}[leg.to];
- return name?'已到'+name+' ›':'走到这里了 ›'
-}
-function sceneFor(leg){
- const match=approaches.find(([key])=>key===leg.from+' '+leg.to);
- if(match)return match.slice(1);
- const hits=leg.points.slice(1).map((k,i)=>edgeViews[leg.points[i]+':'+k]).filter(Boolean);
- return hits.length>2?[hits[0],hits.at(-1)]:hits
-}
-const kindOf=key=>(sceneFiles[key].startsWith('data:image/png')||sceneFiles[key].endsWith('.png'))?'示意':'实拍';
-function showScene(leg){
- const frames=sceneFor(leg),panel=$('landmark');
- panel.hidden=!frames.length;
- $('journey').classList.toggle('hasScene',!!frames.length);
- panel.replaceChildren();
- frames.forEach(([key,title],i)=>{
-  const btn=lookButton('',()=>enlargeView(frames,i));
-  btn.setAttribute('aria-label','放大'+kindOf(key)+' · '+title);
-  btn.setAttribute('aria-haspopup','dialog');
-  const label=document.createElement('span');
-  label.textContent=title;
-  const kind=document.createElement('small');
-  kind.textContent=kindOf(key);
-  btn.append(photo(key,title),kind,label);
-  panel.append(btn)
- })
-}
-function enlargeView(frames,index){
- const [key,title]=frames[index],box=showLook(title);
- box.append(photo(key,title),caption(kindOf(key)+' · '+$('cue').textContent+'。'+$('detail').textContent+'。'));
- if(frames.length===2){
-  const other=1-index;
-  box.append(lookButton((other?'下一张 · ':'上一张 · ')+frames[other][1],()=>enlargeView(frames,other)))
- }
- box.append(lookButton('返回路线',()=>$('look').close()))
-}
-function sceneReserve(){
- return $('landmark').hidden||getComputedStyle($('landmark')).position==='absolute'?0:$('landmark').offsetHeight+10
-}
-function showLook(title){
- $('lookTitle').textContent=title;
- $('lookContent').replaceChildren();
- if(!$('look').open)$('look').showModal();
- $('lookContent').scrollTop=0;
- $('closeLook').focus({preventScroll:true});
- return $('lookContent')
-}
-function photo(key,title=''){
- const img=new Image();
- img.alt=title;img.src=sceneFiles[key];
- return img
-}
-function lookButton(text,fn){
- const b=document.createElement('button');
- b.textContent=text;b.onclick=fn;return b
-}
-function caption(text){
- const p=document.createElement('p');p.textContent=text;return p
-}
-$('closeLook').onclick=()=>$('look').close();
-$('look').onclick=e=>{if(e.target===$('look'))$('look').close()};
-function confirmOrigin(id){
- const box=showLook('确认新起点'),key=scenes[id]||(id==='entry'?'entry':null);
- if(sceneFiles[key])box.append(photo(key));
- box.append(caption('从「'+names[id]+'」重新规划到「'+names[end]+'」的路线。'));
- box.append(lookButton('我在'+names[id]+'，重新带路',()=>{
-  $('look').close();
-  $('origin').value=id;
-  $('origin').dispatchEvent(new Event('change'));
-  showLeg(0)
- }),lookButton('重新选位置',findLandmark))
-}
-function findLandmark(){
- const box=showLook('你现在在哪个地标旁？');
- box.append(caption('这里没有实时定位。选一个你已经走到的地方，保留目的地重新找路。'));
- const select=document.createElement('select');
- select.setAttribute('aria-label','从全部地点选择新起点');
- select.add(new Option('从全部地点选择…',''));
- for(const [id,name] of places)if(id!==end)select.add(new Option(name,id));
- select.onchange=()=>{if(select.value)confirmOrigin(select.value)};
- box.append(select);
- const grid=document.createElement('div');grid.id='sceneGrid';
- const choices=['entry','meeting','arches','print','pods','bench','cats','history','lift2','show','lounge','pantry','notes','reading','relax','garden'];
- // Put places along this walk first, in travel order, then other places.
- const onPath={meeting:'cross',show:'fork',lift2:'east',lounge:'officeBend'};
- const order=id=>{const i=activePath.indexOf(activePath.includes(id)?id:onPath[id]);return i<0?Infinity:i};
- choices.sort((a,b)=>order(a)-order(b));
- for(const id of choices.filter(id=>id!==end)){
-  const key=scenes[id]||id;
-  const b=lookButton(({entry:'主入口',meeting:'Try it. 会议室',print:'打印机旁',history:'黑色时间线展墙',pantry:'咖啡机旁',arches:'木色拱门'})[id]||names[id],()=>confirmOrigin(id));
-  b.dataset.at=id;
-  if(sceneFiles[key])b.prepend(photo(key));
-  else b.classList.add("textOnly");
-  grid.append(b)
- }
- box.append(grid)
-}
-$('lost').onclick=findLandmark;
-
-// Wayfinding follows the visitor's chosen start, with no location tracking.
-let legs=[],legIndex=-1;
-const landmarks={
- rackTurn:'蓝色横架旁的过道',windowTurn:'阶梯角临窗转角',bookTurn:'红柜与书刊桌之间的路口',
- threshold:'进门右手的电梯',foyer:'前厅玻璃门',sw:'红柜前路口',cross:'Try it. 玻璃墙',corner:'共享会议室旁的通道',
- hallway:'共享会议室门口',gallery:'黑色方柱旁的岔口',brainDoor:'靠共享会议室的脑暴室门前',brainDoor2:'靠中庭的脑暴室门前',west:'左侧蓝廊',nw:'蓝廊外的蓝色工位',round:'圆角玻璃会议室',
- turn:'茶水走廊入口',a:'茶水走廊',doorB:'会议室 B 门前',doorA:'会议室 A 门前',kitchenExit:'茶水走廊出口',
- greenTable:'圆角玻璃墙旁的绿植岛台',counterStart:'茶水区外的拐角',plinthTurn:'木地台外侧的拐角',loungeAisle:'弧形休息区外侧过道',counterEnd:'木地台靠办公区的一端',officeBend:'蓝黄柱前的过道',platformEdge:'窗边木地台入口',nook:'跳房子地贴旁',portal:'路演厅侧廊入口',bend:'弧形木展墙',passage:'窗边侧廊',ne:'蓝黄立柱旁',b:'蓝色长台',fork:'路演厅外的路口',doorHall:'路演厅木门框前',east:'双电梯前方',
- stairs:'阶梯角外侧过道',se:'木色拱廊尽头',inside:'玻璃门内侧',deskTurn:'白色弧形台旁',counter:'手工区过道',
- outer:'靠窗通道',landing:'木阶梯开口',officeSide:'正对蓝色休息间的过道',o4:'黄色工位中间的通道'
-};
-function placeTitle(id){return names[id]||landmarks[id]||'通道转角'}
-function makeLegs(path){
- if(path.length<2)return [];
- const delta=(a,b)=>nodes[b].map((n,i)=>n-nodes[a][i]);
- const cuts=[0];let length=0;
- for(let i=1;i<path.length-1;i++){
-  let [x,y]=delta(path[i-1],path[i]),[u,v]=delta(path[i],path[i+1]);
-  length+=Math.hypot(x,y);
-  const deg=Math.abs(Math.atan2(x*v-y*u,x*u+y*v)*180/Math.PI);
-  const tiny=['deskTurn','counter','kitchenExit','counterStart','officeBend','turn'].includes(path[i])||
-    (path[i]==='counterEnd'&&(path[i+1]==='checkin'||path[i-1]==='checkin'));
-  const lobbyTurn=path[i]==='fork'&&(path[i-1]==='portal'||path[i+1]==='portal');
-  // Keep the distinctive wall as the checkpoint instead of asking people
-  // to distinguish between the two restrooms on the way to the lifts.
-  if(path[i]==='wc2'&&path[i-1]==='cats'&&path[i+1]==='history')continue;
-  const checkpoint=(path[i]==='history'&&path[i-1]==='wc2'&&path[i+1]==='east')||['fork','bench','nw','cross'].includes(path[i])&&length>7&&Math.hypot(u,v)>3;
-  if(!tiny&&(checkpoint||lobbyTurn||path[i]==="gallery"||deg>47||(length>29&&Math.hypot(u,v)>5)||(['bench','lounge','arches','wc1','wc2','pantry','print','greenTable'].includes(path[i])&&length>13&&Math.hypot(u,v)>3))){
-   cuts.push(i);length=0
-  }
- }
- cuts.push(path.length-1);
- return cuts.slice(1).map((hi,j)=>{
-  const lo=cuts[j],from=path[lo],to=path[hi],points=path.slice(lo,hi+1);
-  const [x,y]=delta(from,to);
-  let turn='出发';
-  if(lo){
-   const [u,v]=delta(path[cuts[j-1]],from);
-   const deg=Math.atan2(u*y-v*x,u*x+v*y)*180/Math.PI;
-   turn=Math.abs(deg)<33?'继续直行':deg>0?'右转':'左转'
-  }
-  let cue=turn+'，走到'+placeTitle(to);
-  if(!lo&&from==='entry')cue=to==='threshold'?'从蓝色门框进入，电梯在右手边':'穿过蓝色门框，经过右侧电梯，到前厅玻璃门前';
-  else if(from==='foyer'&&to==='sw')cue=turn+'，穿过玻璃门，走到红色工位旁';
-  else if(to==='checkin')cue=turn+(points.includes('b')?'，沿蓝色长台到弧形休息区对面，在蓝柜后第一排登记':'，到弧形休息区对面的蓝柜，柜后第一排办理入住');
-  else if(to==='cross')cue=turn+'，走到会议室圆角玻璃墙旁';
-  else if(to==='se'&&points.includes('arches'))cue=turn+'，沿木拱门走到尽头，找跳房子地贴';
-  else if(to==='wc2'&&points.includes('cats'))cue=turn+'，过木制猫屋进入蓝廊，到右侧卫生间旁';
-  else if(to==='fork'&&points.includes('east')&&points.includes('history'))cue=turn+'，经过黑色展墙和双电梯，到路演厅外的蓝黄柱旁';
-  else if(to==='history'&&points.includes('cats'))cue=turn+'，过猫屋进入蓝廊，找黑色展墙';
-  else if(to==='fork'&&points.includes('east'))cue=turn+'，经过双电梯，到路演厅外的蓝黄柱旁';
-  else if(to==='fork'&&points.includes('b'))cue=turn+'，沿蓝色长台到路演厅外的蓝黄柱旁';
-  else if(to==='reading')cue=turn+'，到蓝色高凳围着的木质长桌前';
-  else if(to==='notes')cue=turn+'，找蓝黄条纹墙旁的便签板';
-  else if(to==='history')cue=turn+'，到蓝色走廊的黑色时间线展墙前';
-  else if(to==='cats')cue=turn+'，找黄柜旁蓝格地毯上的木制猫屋';
-  else if(to==='pods')cue=turn+'，到 04 号拱门旁的白色独立舱';
-  else if(to==='o1')cue=turn+'，找到红色收纳柜，进入纸成巷';
-  else if(to==='o2')cue=turn+'，到圆角玻璃会议室和蓝柜工位之间，就是火药局弄';
-  else if(to==='o3')cue=turn+'，在看台背后找到四个蓝色休息间，旁边是始版桥';
-  else if(to==='o5')cue=turn+'，沿黄色收纳柜走到靠窗过道，进入指南村';
-  else if(to==='craftPrinter')cue=(!lo?'从手工区门口面向窗户，左转':turn)+'，到靠墙长台上的 3D 打印机旁';
-  else if(to==='craft')cue=from==='craftPrinter'?'沿着长台走回手工区门口':turn+'，绕过白色弧形台，穿门后两侧都是手工区';
-  else if(to==='inside'&&from==='craft')cue='穿门后绕过白色弧形台，到玻璃门内侧';
-  else if(to==='storage')cue=turn+'，到木阶梯下方、面向黄柜的储物间门前';
-  else if(to==='step')cue=turn+'，进入木阶梯小间';
-  else if(to==='show')cue=turn+'，从木色门框进入路演厅';
-  else if(to==='rest')cue=turn+'，从办公区走到看台下的蓝色休息间';
-  else if(to==='entry')cue=turn+'，穿过蓝色门框到外廊';
-  else if(points.includes('inside')&&from==='craft')cue='从白色弧形台旁绕到玻璃门';
-  else if(to==='open')cue=turn+'，到 Open Source 双扇玻璃门';
-  else if(to==='brainDoor'||to==='brainDoor2')cue=turn+'，沿玻璃隔断走到'+placeTitle(to);
-  else if(to==='gallery')cue=turn+'，到黑色方柱和玻璃门之间的岔口';
-  else if(to==='round')cue=turn+'，走到圆角玻璃会议室门前';
-  else if(to==='bench')cue=turn+(points.includes('pods')?'，经过两间白色独立舱，走到蓝色环形座椅旁':'，沿中庭走到蓝色环形座椅旁');
-  else if(to==='arches')cue=turn+'，沿过道走到木色拱门';
-  else if(to==='wc1'||to==='wc2')cue=turn+(to===path.at(-1)?'，沿蓝色地面走到洗手台':'，沿中庭蓝色走廊经过卫生间');
-  else if(to==='lift1')cue=turn+'，到入口电梯门前';
-  else if(to==='lift2')cue=turn+'，到并排的两部电梯前';
-  else if(to==='A'||to==='B')cue=turn+'，进入会议室 '+to;
-  else if(to==='brain1')cue=turn+'，进入与共享会议室同侧的脑暴室';
-  else if(to==='brain2')cue=turn+'，进入靠中庭窗、面向黑色方柱的脑暴室';
-  else if(to==='sofa')cue=turn+'，从蓝黄立柱旁绕到窗边小圆桌';
-  else if(to==='garden')cue=turn+'，沿弧形木展墙走到窗边绿植旁';
-  else if(to==='relax')cue=turn+'，到跳房子地贴旁，找木秋千和豆袋椅';
-  else if(to==='pantry')cue=turn+'，找会议室对面的咖啡机';
-  else if(to==='print')cue=turn+(to===path.at(-1)?'，找拱门对面的打印机':'，沿木色拱廊走到茶水区的打印机旁');
-  else if(to==='counterEnd'&&points.includes('fork'))cue=turn+'，经过双电梯和蓝色长台，绕到木地台外侧';
-  else if(to==='plinthTurn'&&points.includes('kitchenExit'))cue=turn+'，经过冰箱，从茶水柜和木地台之间绕到外侧';
-  else if(to==='plinthTurn')cue=turn+'，沿木地台外侧走到茶水区一端';
-  else if(to==='counterEnd')cue=turn+'，沿木地台外侧走向蓝黄立柱';
-  else if(to==='loungeAisle')cue=turn+'，走到白色岛台前的过道';
-  else if(to==='platformEdge')cue=turn+'，走到蓝黄立柱旁的木地台入口';
-  else if(to==='lounge')cue=turn+'，到弧形长椅前的白色岛台';
-  else if(to==='meeting')cue=turn+'，从圆角玻璃墙侧面的门进入会议室';
-  if(!lo&&from!=='entry'&&cue.startsWith('出发，'))cue='从'+placeTitle(from)+'出发，'+cue.slice(3);
-  return {from,to,points,cue,turn,heading:Math.atan2(-x,-y),length:Math.hypot(x,y)}
- })
-}
-const walkTilt=1.32;
-let resumeIndex=0;
-// Fit consecutive legs as a single view. Recompute from the start so going
-// backwards or jumping via the list produces exactly the same framing.
-function frameLeg(height,v){
- const wide=Math.max(18,(W-90)/16),deep=Math.max(24,(height-105)/18);
- let bounds,groupStart=0,groupEnd=0;
- for(let i=0;i<legs.length;i++){
-  const coords=legs[i].points.map(k=>nodes[k]);
-  const x=coords.map(p=>p[0]),z=coords.map(p=>p[1]);
-  let box=[Math.min(...x),Math.min(...z),Math.max(...x),Math.max(...z)];
-  // A frame must include the entire approach, even across camera groups.
-  if(i){
-   for(const key of legs[i-1].points){
-    const [u,w]=nodes[key];
-    box=[Math.min(box[0],u),Math.min(box[1],w),Math.max(box[2],u),Math.max(box[3],w)]
-   }
-  }
-  if(bounds){
-   const union=box.map((a,j)=>j<2?Math.min(a,bounds[j]):Math.max(a,bounds[j]));
-   if(i-groupStart<3&&union[2]-union[0]<=wide&&union[3]-union[1]<=deep)box=union;
-   else if(i>legIndex)break;
-   else groupStart=i
-  }
-  bounds=box;groupEnd=i
- }
- // Reserve preview space for the group as a whole so moving to the next
- // step within the group never changes the camera.
- const next=legs[groupEnd+1];
- if(next){
-  const [a,b]=nodes[next.from],[c,d]=nodes[next.points[1]];
-  const k=Math.min(1,4/Math.hypot(c-a,d-b));
-  const x=a+(c-a)*k,z=b+(d-b)*k;
-  bounds=[Math.min(bounds[0],x),Math.min(bounds[1],z),Math.max(bounds[2],x),Math.max(bounds[3],z)]
- }
- const [x0,z0,x1,z1]=bounds;
- const scale=Math.min(36,W/21,Math.max(65,W-80)/Math.max(1,x1-x0),Math.max(48,height-114)/Math.max(1,(z1-z0)*v),height/13);
- const halfH=height/(2*scale*v),midZ=(z0+z1)/2;
- // Keep the entrance near the bottom of the view, with the building above it.
- const centerZ=Math.min(midZ,Math.max(z1-halfH+58/(scale*v),116-halfH));
- focus=[(x0+x1)/2,centerZ];
- return scale
-}
-// Use the same landmarks on the map and in the upcoming instruction.
-function previewText(next){
- const target=next.to==='print'?'茶水区打印机':placeTitle(next.to);
- if(next.from==='bench'&&next.to==='history')return next.turn+'，过猫屋找黑色展墙';
- if(next.from==='print'&&next.to==='se')return next.turn+'，找地上的彩色数字格';
- if(next.from==='se'&&next.to==='bench'&&next.turn==='左转')return '在彩色数字格前左转，找蓝色长椅';
- if(next.from==='foyer'&&next.to==='sw'&&next.turn==='左转')return '左转穿过玻璃门，找红柜';
- return next.turn+'，到'+target
-}
-function instruction(leg){
- const {from,to,turn,cue}=leg;
- const pairs={
-  'entry:foyer':['穿过蓝色门框，直走','经过右手边的电梯，停在左侧玻璃门前'],
-  'foyer:sw':['向左转，穿过玻璃门','在红柜前的过道口停下，别走进两排工位之间'],
-  'sw:cross':['在红柜前的路口右转','沿过道走到贴着 Try it. 的弧形玻璃墙旁'],
-  'cross:print':['右转，沿木色拱门走','经过绿植桌，找右边木柜里的打印机'],
-  'print:se':['经过打印机，继续直走','沿拱门走到尽头，找地上的彩色数字格'],
-  'se:bench':['在彩色数字格前左转','经过左边两间白色小舱，找右边的蓝色环形座椅'],
-  'bench:wc2':['沿蓝色地面往前走','经过木制猫屋，走到卫生间旁。前面是黑色展墙'],
-  'bench:history':['朝蓝色走廊走','经过猫屋，沿左侧玻璃窗走，找右边的黑色展墙'],
-  'history:fork':['沿黑色展墙继续走','经过双电梯，在蓝色长台与路演厅之间停下'],
-  'wc2:fork':['沿黑色展墙继续走','经过双电梯，走到路演厅外的路口'],
-  'fork:checkin':['沿左侧蓝色长台直走','经过蓝黄柱，找弧形沙发对面蓝柜后的第一排工位']
- };
- const prompt=pairs[from+':'+to];
- if(turn==='出发'&&from!=='entry'&&departure[leg.points[0]+':'+leg.points[1]])
-  return [departure[leg.points[0]+':'+leg.points[1]],cue.replace('从'+placeTitle(from)+'出发，','')];
- // The same corridor may also be approached from the opposite side.
- if(prompt&&(from==='entry'||(turn!=='出发'&&
-   (turn==='继续直行'?!/左转|右转/.test(prompt[0]):prompt[0].includes(turn)))))return prompt;
- if(turn==='出发'){
-  const where='从'+placeTitle(from)+'出发';
-  return [where,cue.startsWith(where+'，')?cue.slice(where.length+1):cue.replace(/^出发，/,'')]
- }
- const verb=turn==='继续直行'?'继续直走':turn;
- const title=placeTitle(from).length<=8?'在'+placeTitle(from)+verb:verb;
- return [title,cue.startsWith(turn+'，')?cue.slice(turn.length+1):cue]
-}
-function stopLeg(){
- if(legIndex<0)return;
- resumeIndex=legIndex;legIndex=-1;
- $('directions').textContent='回到第 '+(resumeIndex+1)+' 步';
- document.body.classList.remove('navigating');document.querySelector('main').classList.remove('walking');
- $('journey').hidden=true;$('route').hidden=!end;focus=null;
- zoom=1;dx=dy=0;angle=0;tilt=walkTilt
-}
-function showLeg(i){
- if(i<0||i>=legs.length){
-  stopLeg();
-  if(i>=legs.length){resumeIndex=0;$('directions').textContent='重新指引'}
-  resize();$('directions').focus({preventScroll:true});return
- }
- const leg=legs[i],entering=legIndex<0;legIndex=i;
- document.body.classList.add('navigating');
- document.querySelector('main').classList.add('walking');$('journey').hidden=false;$('route').hidden=true;
- $('arrow').innerHTML=mapTurn(i);
- $('destination').textContent='去'+names[end];
- $('legCount').textContent=(i+1)+' / '+legs.length;
- $('allSteps').setAttribute('aria-label','第 '+(i+1)+' 步，共 '+legs.length+' 步。查看所有步骤');
- $('progress').max=legs.length;$('progress').value=i+1;
- const [action,detail]=instruction(leg);
- $('cue').textContent=action;$('detail').textContent=detail;
- const next=legs[i+1];
- $('upNext').hidden=!next;
- $('nextCue').textContent=next?previewText(next):'';
- showScene(leg);
- $('nextLeg').textContent=i===legs.length-1?'已到达':confirmation(leg);$('prevLeg').disabled=!i;
- $('railDest').textContent=names[start]+' → '+names[end];
- const rail=$('railSteps');
- if(entering)populateSteps(rail);
- rail.querySelector('[aria-current]')?.removeAttribute('aria-current');
- const current=rail.children[i];current.setAttribute('aria-current','step');
- Array.from(rail.children).forEach((row,j)=>{
-  row.classList.toggle('priorStep',j===i-1);
-  row.classList.toggle('comingStep',j===i+1)
- });
- current.scrollIntoView({block:'nearest'});
- if(entering&&document.activeElement?.matches(':focus-visible'))$('nextLeg').focus({preventScroll:true});
- revealBays(false);
- angle=0;tilt=walkTilt;dx=dy=0;zoom=1;resize()
-}
-// The pictogram enters the corner from the same side as the previous route.
-function turnPath(i){
- const leg=legs[i],turn=turnIcon(leg);
- const angle=turn==='straight'?-leg.heading:-legs[i-1].heading;
- return '<path transform="rotate('+angle*180/Math.PI+' 12 12)" d="'+paths[turn]+'"/>'
-}
-function mapTurn(i){
- return '<svg viewBox="0 0 24 24" aria-hidden="true">'+turnPath(i)+'</svg>'
-}
-const turnIcon=leg=>leg.turn==='左转'?'leftTurn':leg.turn==='右转'?'rightTurn':'straight';
-function populateSteps(container){
- container.replaceChildren();
- legs.forEach((leg,i)=>{
-  const b=document.createElement('button');
-  const [action,detail]=instruction(leg);
-  b.innerHTML='<i class="zoneNo">'+(i+1)+'</i><div><strong>'+action+'</strong>'+detail+'</div>'+mapTurn(i);
-  if(i===legIndex)b.setAttribute('aria-current','step');
-  b.onclick=()=>{if($('itinerary').open)$('itinerary').close();showLeg(i)};
-  container.append(b)
- })
-}
-$('outline').onclick=$('allSteps').onclick=()=>{
- const dialog=$('itinerary'),container=$('legList');
- $('routeTitle').textContent=names[start]+' → '+names[end];
- populateSteps(container);dialog.showModal();
- if(legIndex>=0)container.children[legIndex].scrollIntoView({block:'nearest'});
- else container.scrollTop=0
-};
-$('dismiss').onclick=()=>$('itinerary').close();
-$('itinerary').onclick=e=>{if(e.target===$('itinerary'))$('itinerary').close()};
-$('directions').onclick=()=>showLeg(resumeIndex);
-$('prevLeg').onclick=()=>showLeg(legIndex-1);
-$('nextLeg').onclick=()=>legIndex===legs.length-1?$('leave').click():showLeg(legIndex+1);
-$('walkMap').onclick=()=>showLeg(-1);
-$('leave').onclick=()=>$('clear').click();
-$('recenter').onclick=()=>showLeg(legIndex);
 function drawMotion(){
- const svg=$('motion'),leg=legs[legIndex];
- if(!end||(!leg&&focus)){svg.replaceChildren();return}
- const points=(leg?leg.points:activePath).map(k=>screen(...nodes[k],.48));
+ const svg=$('motion');
+ if(!end||focus){svg.replaceChildren();return}
+ const points=activePath.map(k=>screen(...nodes[k],.48));
  const d='M'+points.map(p=>p.join(' ')).join(' L');
- let body='';
- if(!leg&&labelsOn){
+ let body=routeLine(points,d);
+ if(!mobileView()&&labelsOn){
   const avoid=[points[0],points.at(-1)].map(([x,y])=>[x,y,63,43]);
   const tooClose=(x,y,w)=>points.some(([px,py],i)=>{
    if(!i)return false;
@@ -2007,133 +1544,36 @@ function drawMotion(){
    }
   }
  }
- if(leg)body=drawLeg(leg,points,d);
- else if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ if(!mobileView()&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   const sec=Math.max(4,Math.min(12,activePath.length*.63));
   body+='<g><animateMotion path="'+d+'" dur="'+sec+'s" repeatCount="indefinite" rotate="auto" calcMode="paced"/><circle r="10" fill="#105af2" stroke="white" stroke-width="2"/><path d="M-4 -5 L6 0 -4 5 -2 0Z" fill="white"/></g>'
  }
  svg.innerHTML=body
 }
-
-
-// Keep the last walk in full. Show the start of the next walk with a
-// shorter, dashed arrow so it cannot be mistaken for the current route.
-function drawLeg(leg,points,d){
+// Project the entire path once. Keep widths in CSS pixels at every zoom.
+function routeLine(points,d){
+ const mobile=mobileView();
  const first=points[0],last=points.at(-1);
- const space=Math.hypot(last[0]-first[0],last[1]-first[1]);
- const radius=Math.min(10,space*.24),stroke=Math.min(10,radius*1.3);
- const boxes=[],bottom=splitWalk()?H:$('journey').offsetTop,font=W<360?14:W<590?15:16,top=splitWalk()?0:$('walkHead').offsetTop+$('walkHead').offsetHeight;
- const line=pts=>pts.map(p=>p.join(',')).join(' ');
- const past=legs[legIndex-1]?.points.map(k=>screen(...nodes[k],.48))||[];
- const future=[last];
- let body='';
- if(past.length){
-  const [x,y]=past[0];
-  body+='<polyline points="'+line(past)+'" stroke="white" stroke-width="9"/><polyline id="previousLeg" points="'+line(past)+'" stroke="#73839e" stroke-width="5"/>'+
-   '<g transform="translate('+x+' '+y+')"><circle r="9" fill="#627490" stroke="white" stroke-width="2"/><path d="M-4 0l3 3 5-6" stroke="white" stroke-width="2"/></g>'
- }
- const next=legs[legIndex+1];
- if(next){
-  let available=Math.min(170,Math.max(96,W*.36));
-  for(const key of next.points.slice(1)){
-   const [x,y]=future.at(-1),[a,b]=screen(...nodes[key],.48);
-   const u=a-x,v=b-y,len=Math.hypot(u,v);
-   if(!len)continue;
-   const tx=u<0?(14-x)/u:u>0?(W-14-x)/u:Infinity;
-   const ty=v<0?(top+14-y)/v:v>0?(bottom-14-y)/v:Infinity;
-   const t=Math.min(1,tx,ty,available/len);
-   if(t<=0)break;
-   future.push([x+t*u,y+t*v]);available-=t*len;
-   if(t<1)break
-  }
-  if(future.length>1){
-   const [x,y]=future.at(-1),[u,v]=future.at(-2);
-   const deg=180*Math.atan2(y-v,x-u)/Math.PI;
-   body+='<polyline points="'+line(future)+'" stroke="white" stroke-width="8"/><polyline id="upcomingLeg" points="'+line(future)+'" stroke="#ce591a" stroke-width="4" stroke-dasharray="7 7"/>';
-   if(Math.hypot(x-last[0],y-last[1])>18)body+='<path transform="translate('+x+' '+y+') rotate('+deg+')" d="M-9 -7L2 0-9 7" stroke="white" stroke-width="7"/><path transform="translate('+x+' '+y+') rotate('+deg+')" d="M-9 -7L2 0-9 7" stroke="#ce591a" stroke-width="4"/>'
-  }
- }
- body+='<path d="'+d+'" stroke="white" stroke-width="'+(stroke+5)+'"/><path id="activeLeg" d="'+d+'" stroke="#263fec" stroke-width="'+stroke+'"/>';
+ const radius=Math.min(mobile?13:9,Math.hypot(first[0]-last[0],first[1]-last[1])*.39);
+ const line=mobile?7:8;
+ let out='<path d="'+d+'" stroke="white" stroke-width="'+(line+4)+'"/>'+
+  '<path id="fullPath" d="'+d+'" stroke="#2345ef" stroke-width="'+line+'"/>';
  for(let i=1;i<points.length;i++){
-  const [x,y]=points[i-1],vx=points[i][0]-x,vy=points[i][1]-y;
-  const n=Math.hypot(vx,vy),count=n<32?0:Math.ceil(n/62);
+  const [x,y]=points[i-1],dx=points[i][0]-x,dy=points[i][1]-y,len=Math.hypot(dx,dy);
+  const count=len<24?0:Math.ceil(len/65);
   for(let j=0;j<count;j++){
-   const t=(j+.5)/count;
-   body+='<path transform="translate('+(x+t*vx)+' '+(y+t*vy)+') rotate('+Math.atan2(vy,vx)*180/Math.PI+')" d="M-3 -3L1 0-3 3" stroke="white" stroke-width="2.6"/>'
+   const t=(j+.5)/count,px=x+t*dx,py=y+t*dy;
+   if(px<0||py<0||px>W||py>H||Math.hypot(px-first[0],py-first[1])<radius+7||Math.hypot(px-last[0],py-last[1])<radius+7)continue;
+   out+='<path transform="translate('+px+' '+py+') rotate('+Math.atan2(dy,dx)*180/Math.PI+')" d="M-3 -2.2 L.5 0 -3 2.2" stroke="white" stroke-width="2"/>';
   }
  }
- const bend=legIndex>0&&turnIcon(leg)!=='straight'&&space>42;
- const nearLine=(chain,x,y,w,h)=>chain.some(([a,b],i)=>{
-  if(!i)return false;
-  const [p,q]=chain[i-1],dx=(a-p)/w,dy=(b-q)/h;
-  const u=(x-p)/w,v=(y-q)/h;
-  const t=Math.min(1,Math.max(0,(u*dx+v*dy)/(dx*dx+dy*dy||1)));
-  return Math.abs(t*dx-u)<1&&Math.abs(t*dy-v)<1
- });
- const caption=id=>id==='print'?'茶水区打印机':placeTitle(id);
- for(const [p,title,color,dir] of [[first,caption(leg.from),'#243ccc',1],[last,caption(leg.to),'#b83a13',-1]]){
-  const [x,y]=p;
-  if(x<0||x>W||y<top||y>bottom)continue;
-  const half=Math.min(W/2-10,Math.max(34,title.length*font/2+13));
-  const candidates=[[0,dir*37],[0,-dir*37],[half+20,0],[-half-20,0],[0,dir*64],[0,-dir*64]];
-  let best=Infinity,labelX,labelY;
-  for(const [ox,oy] of candidates){
-   const a=Math.max(half+7,Math.min(W-half-7,x+ox)),b=Math.max(top+21,Math.min(bottom-22,y+oy));
-   const hit=(u,v,r,h)=>Math.abs(a-u)<half+r&&Math.abs(b-v)<17+h;
-   let score=Math.hypot(a-x,b-y);
-   // Keep the shelf and the turn itself visible in the entrance lobby.
-   if(title===landmarks.sw&&a-half<x-42&&b<y)score+=65;
-   if(nearLine(past,a,b,half+5,22)||nearLine(future,a,b,half+8,25))score+=240;
-   if(boxes.some(r=>hit(...r)))score+=2000;
-   if(hit(...first,14,14)||hit(...last,14,14))score+=1000;
-   for(let i=1;i<points.length;i++){
-    const [u,v]=points[i-1],dx=points[i][0]-u,dy=points[i][1]-v;
-    const t=Math.min(1,Math.max(0,((a-u)*dx+(b-v)*dy)/(dx*dx+dy*dy||1)));
-    if(hit(u+t*dx,v+t*dy,7,7))score+=400
-   }
-   if(score<best){best=score;labelX=a;labelY=b}
-  }
-  boxes.push([labelX,labelY,half+5,20]);
-  body+='<circle cx="'+x+'" cy="'+y+'" r="'+(dir===1&&bend?15:radius)+'" stroke="white" stroke-width="3" fill="'+(dir===1?color:'#f6542d')+'"/>'+
-   '<g transform="translate('+labelX+' '+labelY+')"><rect x="'+(-half)+'" y="-16" width="'+(half*2)+'" height="32" rx="7" stroke="white" stroke-width="2" fill="'+color+'"/><text fill="white" text-anchor="middle" style="font-size:'+font+'px" y="5">'+title+'</text></g>'
+ for(const [[x,y],fill,title] of [[first,'#233fdd','起'],[last,'#dc451a','终']]){
+  out+='<circle cx="'+x+'" cy="'+y+'" r="'+radius+'" fill="'+fill+'" stroke="white" stroke-width="2.5"/>';
+  if(mobile&&radius>=10)out+='<text x="'+x+'" y="'+(y+4.6)+'" fill="white" text-anchor="middle">'+title+'</text>'
  }
- if(bend)body+='<g transform="translate('+(first[0]-10)+' '+(first[1]-10)+') scale(.833)" stroke="white" stroke-width="3">'+turnPath(legIndex)+'</g>';
- // Add the previous landmark wherever its label fits without covering the turn.
- if(past.length){
-  const [x,y]=past[0],title=caption(legs[legIndex-1].from);
-  const half=title.length*6.5+12;
-  if(x>=0&&x<=W&&y>=top&&y<=bottom){
-   for(const [ox,oy] of [[0,31],[0,-31],[half+15,0],[-half-15,0]]){
-    const a=Math.max(half+6,Math.min(W-half-6,x+ox)),b=y+oy;
-    if(b<top+16||b>bottom-16||boxes.some(([px,py,w,h])=>Math.abs(px-a)<w+half+4&&Math.abs(py-b)<h+16))continue;
-    if([points,past,future].some(l=>nearLine(l,a,b,half+7,20)))continue;
-    boxes.push([a,b,half,15]);
-    body+='<g id="previousName" transform="translate('+a+' '+b+')"><rect x="'+(-half)+'" y="-13" width="'+(2*half)+'" height="26" rx="6" stroke="#8190a6" stroke-width="1" fill="#f3f6fb"/><text text-anchor="middle" fill="#465671" y="4.5">'+title+'</text></g>';
-    break
-   }
-  }
- }
- const reference={
-  'entry:foyer':['电梯',43.5,107], 'sw:cross':['绿植岛台',36.3,87.5],
-  'cross:print':['木色拱廊',41,85.6], 'print:se':['木色拱廊',62,85.6],
-  'se:bench':['白色独立舱',73.3,83.5], 'bench:wc2':['木制猫屋',80,70.4],
-  'bench:history':['木制猫屋',80,70.4], 'history:fork':['双电梯',81,46.3],
-  'wc2:fork':['双电梯',81,46.3], 'fork:checkin':['弧形休息区',70,18.7]
- }[leg.from+':'+leg.to];
- if(reference){
-  const [label,u,v]=reference,[x,y]=screen(u,v,.8),half=label.length*7+10;
-  const a=Math.max(half+5,Math.min(W-half-5,x)),b=y;
-  const free=points.every(([px,py],i)=>{
-   const [q,r]=points[Math.max(0,i-1)];
-   const t=Math.min(1,Math.max(0,((a-q)*(px-q)+(b-r)*(py-r))/((px-q)**2+(py-r)**2||1)));
-   return Math.abs(a-q-t*(px-q))>half+10||Math.abs(b-r-t*(py-r))>24
-  });
-  if(free&&![past,future].some(l=>nearLine(l,a,b,half+5,20))&&x>0&&x<W&&y>top+18&&y<bottom-18&&boxes.every(([px,py,w,h])=>Math.abs(px-a)>w+half+4||Math.abs(py-b)>h+19)){
-   body+='<g transform="translate('+a+' '+b+')"><rect x="'+(-half)+'" y="-14" width="'+(half*2)+'" height="28" rx="6" fill="#fffefa" stroke="#506389" stroke-width="1"/><text text-anchor="middle" y="5" style="font-size:14px" fill="#263964">'+label+'</text></g>'
-  }
- }
- return body
+ return out
 }
+
 
 const paths={
  checkin:'M8 5H4v17h16V5h-4M9 2h6v5H9zM8 14l3 3 5-6',
@@ -2225,16 +1665,15 @@ const names=Object.fromEntries(places.map(p=>[p[0],p[1]]));
 const zones={o2:[1,'#ff7848','圆角会议室旁'],o3:[2,'#88cbff','路演厅旁'],o1:[3,'#9ced94','红柜与木质长桌'],o5:[4,'#ffe036','黄柜与环形座椅']};
 const sideLayout=()=>innerWidth>=590&&innerWidth<=960&&innerHeight<=530;
 const mobileView=()=>innerWidth<=800||sideLayout();
-const splitWalk=()=>innerHeight<=530&&innerWidth>=590;
 const aliases={checkin:'入驻登记点 办理入住 报到处 签到处 新人登记 前台 check in check-in',craftPrinter:'3d打印机 手工区打印机 手工区3D打印机 三维打印 立体打印',storage:'杂物间 阶梯角下方 楼梯下 仓库 储藏室 储物室 杂物房',o1:'造纸术 原型 make 左下 办公区 · 左下 红柜 红色工位 三人工位 Y形桌 红色办公区',o2:'突破 ignite 左上 办公区 · 左上 蓝柜 蓝色工位 圆角玻璃 蓝色办公区',o3:'始板桥 印刷术 开源 share 右上 办公区 · 右上 蓝柜 蓝色工位 看台旁 蓝色办公区',o5:'指南针 探索 explore 右下 办公区 · 右下 黄柜 黄色工位 黄色办公区',reading:'木桌 高桌 长台 阅读 书桌 书摊 图书 书刊展示桌 蓝凳',notes:'留言板 便签墙 左侧蓝廊',history:'右侧蓝廊 黑色展墙 历史墙 时间轴',cats:'猫窝 猫爬架 猫舍',pods:'电话亭 静音舱 单人舱 04',relax:'跳房子 豆袋 懒人沙发 秋千 吊椅',bench:'蓝色圆椅 圆形座椅',garden:'路演厅侧廊 弧形展墙 走廊',pantry:'咖啡机 冰箱 茶水间',print:'打印区 打印机 复印机 茶水间 冰箱',arches:'产品作战小组 拱门 01 02 03 04',meeting:'转角会议室 Try it',brain1:'思考间 思考间1 脑暴室1',brain2:'思考间 思考间2 脑暴室2'};
 function zoneIcon(id){const [num,color]=zones[id];return '<i class="zoneNo" style="background:'+color+'">'+num+'</i>'}
-let labelsOn=true,activePath=[];
-$('toggle').onclick=()=>{labelsOn=!labelsOn;$('toggle').classList.toggle('off',!labelsOn);$('toggle').setAttribute('aria-pressed',String(labelsOn));draw()};
+let labelsOn=!mobileView(),labelsChosen=false,activePath=[];
+$('toggle').onclick=()=>{labelsChosen=true;labelsOn=!labelsOn;$('toggle').classList.toggle('off',!labelsOn);$('toggle').setAttribute('aria-pressed',String(labelsOn));draw()};
 // A printed link records a fixed origin. A new scan takes priority over any prior visit.
 const scanParams=new URLSearchParams(window.location.search);
 const scanPlace=key=>places.find(([id])=>id===scanParams.get(key))?.[0];
 const scanOrigin=scanPlace('from');
-let start=scanOrigin||'entry',end='',routeGroup=new THREE.Group(),tags={};root.add(routeGroup);
+let start=scanOrigin||'entry',end='',tags={};
 let viaKeys=[];
 const waypointPins={greenTable:['绿植岛台',36.25,87.5],arches:['木色拱门',56,85.7],bench:['环形座椅',81,76.22],history:['时间线展墙',77.4,55.5],notes:['留言墙',31,57.55],fork:['路演厅',85,38.5],nw:['蓝柜',28,37],loungeAisle:['弧形休息区',70,19.34],gallery:['黑色方柱',28.7,71],o3:['蓝色休息间',92,28],outer:['靠窗通道',94.68,80.94],bookTurn:['书刊桌',12,87],east:['双电梯',80,48]};
 const arrival={
@@ -2303,7 +1742,7 @@ const details={
 function inspect(id){
  const place=places.find(p=>p[0]===id);
  focus=details[id]||[place[3],place[4],initial,.92,3.6];
- angle=focus[2];tilt=focus[3];zoom=focus[4];dx=dy=0;
+ angle=mobileView()&&end?0:focus[2];tilt=mobileView()&&end?1.28:focus[3];zoom=focus[4];dx=dy=0;
  revealBays(id==='rest');if(id==='storage')revealStorage(true);draw()
 }
 $('under').onclick=()=>{
@@ -2331,30 +1770,6 @@ function shortest(a,b){
  }
  let path=[b];while(path[0]!==a)path.unshift(prev[path[0]]);return path
 }
-const routeMat=color=>new THREE.MeshBasicMaterial({color,depthTest:false,depthWrite:false,transparent:true});
-const white=routeMat(0xffffff),primary=routeMat(0x273fec),orange=routeMat(0xf25632);
-function trace(path){
- for(let obj of [...routeGroup.children]){obj.geometry.dispose();routeGroup.remove(obj)}
- if(!path.length)return;
- const points=path.map(k=>new THREE.Vector3(nodes[k][0],.44,nodes[k][1]));
- function mesh(geo,mat,order,pos){
-  let m=new THREE.Mesh(geo,mat);m.renderOrder=order;m.position.copy(pos);routeGroup.add(m);return m
- }
- for(let [rad,mat,ord] of [[.75,white,10],[.48,primary,11]]){
-  for(let [i,p] of points.entries()){
-   mesh(new THREE.SphereGeometry(rad,12,8),mat,ord,p);
-   if(i){
-    let q=points[i-1],vec=p.clone().sub(q),len=vec.length();
-    mesh(new THREE.CylinderGeometry(rad,rad,len,12),mat,ord,p.clone().lerp(q,.5)).quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),vec.normalize());
-    if(ord===11)for(let s=4;s<len-1;s+=7)mesh(new THREE.ConeGeometry(.43,1.25,8),white,12,q.clone().lerp(p,s/len)).quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),vec)
-   }
-  }
- }
- for(let [p,mat] of [[points[0],primary],[points.at(-1),orange]]){
-  const r=Math.min(1,points[0].distanceTo(points.at(-1))*.24);
-  mesh(new THREE.SphereGeometry(1.33*r,20,12),white,14,p);mesh(new THREE.SphereGeometry(r,20,12),mat,15,p)
- }
-}
 let nearby=true;
 function options(open){
  document.body.classList.toggle('settingsOpen',open);
@@ -2366,15 +1781,12 @@ $('scope').onclick=()=>{
 };
 function choose(id){
  selectPlace(id);
- if(end&&mobileView())showLeg(0);
- else if(!end&&mobileView()){nearby=true;reset()}
+ if(!end&&mobileView()){nearby=true;reset()}
 }
 function selectPlace(id){
  options(false);
- stopLeg();
- resumeIndex=0;$('directions').textContent='开始指引';
  end=id===start||id===end?'':id;
- const path=end?shortest(start,end):[];activePath=path;legs=makeLegs(path);trace(path);
+ const path=end?shortest(start,end):[];activePath=path;
  if(focus){focus=null;angle=initial;tilt=.845;zoom=1;dx=dy=0}
  revealBays(false);
  $('route').hidden=!end;document.body.classList.toggle('routing',!!end);expand(false);
@@ -2382,12 +1794,14 @@ function selectPlace(id){
  viaKeys=all.length>3?[all[0],all[Math.floor((all.length-1)/2)],all.at(-1)]:all;
  const via=viaKeys.map(k=>waypointPins[k][0]);
  $('steps').innerHTML='<b>'+names[start]+' → '+(names[end]||'')+'</b><p>'+(arrival[end]||'沿蓝线前往终点')+'</p>'+(via.length?'<div class="via">途经 '+via.join(' → ')+'</div>':'');
- $('outline').querySelector('span').textContent=legs.length+' 步';
+ $('routeOrigin').value=start;
+ $('changeEnd').querySelector('b').textContent=names[end]||'';
+ $('changeEnd').setAttribute('aria-label','更换终点 '+(names[end]||''));
  if(end&&(zones[end]||end==='checkin')&&!desks[0].visible)$('deskToggle').click();
- list();if(end){zoom=1;dx=dy=0;angle=0;tilt=walkTilt}draw()
+ list();if(end){zoom=1;dx=dy=0;angle=0;tilt=1.32}draw()
 }
 for(let [id,name,ic] of places){
- $('origin').add(new Option(name,id));let el=tags[id]=document.createElement('button');el.className='tag';el.title=name;el.dataset.g=places.find(p=>p[0]===id)[5];el.onclick=()=>{
+ $('origin').add(new Option(name,id));$('routeOrigin').add(new Option(name,id));let el=tags[id]=document.createElement('button');el.className='tag';el.title=name;el.dataset.g=places.find(p=>p[0]===id)[5];el.onclick=()=>{
  if(id===start&&!end){
   try{$('origin').showPicker()}catch{$('origin').focus()}
   return
@@ -2402,7 +1816,10 @@ for(let [id,name,ic] of places){
 };$('labels').append(el)
 }
 $('origin').value=start;
-$('origin').onchange=e=>{start=e.target.value;const old=end;end='';selectPlace(old);if(!old){nearby=true;reset()}};
+$('routeOrigin').onchange=()=>{$('origin').value=$('routeOrigin').value;$('origin').dispatchEvent(new Event('change'))};
+$('changeEnd').onclick=()=>{category=-1;$('search').value='';list();expand(true)};
+$('recenter').onclick=()=>reset();
+$('origin').onchange=e=>{start=e.target.value;const old=end;end='';selectPlace(old);if(!end){nearby=true;reset()}};
 $('clear').onclick=()=>{nearby=true;category=-1;$('search').value='';selectPlace('');reset()};
 $('swap').onclick=()=>{const dest=start;start=end;$('origin').value=start;end='';selectPlace(dest)};
 function expand(on){
@@ -2410,9 +1827,9 @@ function expand(on){
  document.body.classList.toggle('expanded',on&&mobileView());
  $('directory').setAttribute('aria-expanded',String(on));
  $('directory').textContent=on?'收起':end?'换地点':'全部地点';
- if(!on)$('search').blur();
+ if(!on){$('search').blur();if(mobileView()){category=-1;$('search').value='';list()}}
  if(on&&mobileView())$('list').scrollTop=0;
- if(!on&&mobileView())requestAnimationFrame(draw)
+ if(!on&&mobileView())requestAnimationFrame(()=>draw())
 }
 $('directory').onclick=()=>{
  if(document.body.classList.contains('expanded')){
@@ -2437,7 +1854,7 @@ const buttons=['全部','空间','会议休息','设施','工位','地标'].map(
   category=i-1;$('search').value='';
   if(end){selectPlace('');expand(true)}
   if(focus)reset();
-  if(!labelsOn)$('toggle').click();
+  if(!mobileView()&&!labelsOn)$('toggle').click();
   if(category===3&&!desks[0].visible)$('deskToggle').click();
   list();$('list').scrollTop=0;draw()
  };
@@ -2480,16 +1897,18 @@ function screen(x,z,y=0){
 let pivot=[0,0];
 function draw(anchor){
  const s=Math.sin(angle),c=Math.cos(angle),v=Math.sin(tilt),h=Math.cos(tilt),mobile=mobileView();
- const walking=legIndex>=0,local=mobile&&nearby&&!end&&!focus;
+ const local=mobile&&nearby&&!end&&!focus;
  const browserHome=mobile&&!end&&!sideLayout();
- const safeTop=walking?(splitWalk()?4:$('walkHead').offsetTop+$('walkHead').offsetHeight+4):browserHome?$('searchBox').offsetTop+56:mobile?16:55;
- const safeBottom=walking?(splitWalk()?4:Math.max(H-$('journey').offsetTop+6,(H<521?163:mobile?241:257)+sceneReserve())):sideLayout()?18:end?$('route').offsetHeight+(mobile?32:57):browserHome?$('quick').offsetHeight+48:50;
+ if(!labelsChosen)labelsOn=!mobile;
+ $('toggle').setAttribute('aria-pressed',String(labelsOn));
+ $('toggle').classList.toggle('off',!labelsOn);
+ const safeTop=browserHome?$('searchBox').offsetTop+56:mobile?16:68;
+ const safeBottom=end?Math.max(0,H-$('route').offsetTop)+8:sideLayout()?18:browserHome?$('quick').offsetHeight+30:50;
  $('scope').querySelector('span').textContent=focus?'返回地图':nearby?'全层地图':'起点附近';
- $('recenter').hidden=!walking||(Math.abs(zoom-1)<.01&&Math.abs(dx)+Math.abs(dy)<2);
+ $('recenter').hidden=!mobile||!end||!!focus||(Math.abs(zoom-1)<.01&&Math.abs(dx)+Math.abs(dy)<2);
  document.body.classList.toggle('closeMap',local);
- document.body.classList.toggle('inspecting',!!focus&&!walking);
+ document.body.classList.toggle('inspecting',!!focus);
  unit=Math.min((W-(mobile?15:65))/(114*Math.abs(c)+125*Math.abs(s)),(H-safeTop-safeBottom)/((114*Math.abs(s)+125*Math.abs(c))*v+8*h))*zoom;
- if(walking)unit=frameLeg(Math.max(115,H-safeTop-safeBottom),v)*zoom;
  let routeX=0,routeY=0;
  if(local){
   // Start near the chosen origin and keep the corridors in view at the edges.
@@ -2508,7 +1927,7 @@ function draw(anchor){
   });
   const xs=xy.map(p=>p[0]),ys=xy.map(p=>p[1]);
   const x1=Math.min(...xs),x2=Math.max(...xs),y1=Math.min(...ys),y2=Math.max(...ys);
-  unit=Math.min((W-120)/Math.max(12,x2-x1),Math.max(30,H-safeTop-safeBottom-(sideLayout()?62:95))/Math.max(10,y2-y1),12)*zoom;
+  unit=Math.min((W-52)/Math.max(10,x2-x1),Math.max(30,H-safeTop-safeBottom-46)/Math.max(9,y2-y1),22)*zoom;
   routeX=(x1+x2)/2;routeY=-(y1+y2)/2
  }
  unit=Math.max(.2,unit);
@@ -2527,11 +1946,12 @@ function draw(anchor){
  }
  const tx=routeX-dx/unit,ty=routeY+(dy+(safeTop-safeBottom)*.5)/unit;
  cam.position.set(s*h*230,v*230,c*h*230);cam.up.set(-s*v,h,-c*v);cam.lookAt(0,0,0);
- if(focus)cam.position.add(new THREE.Vector3(focus[0]-50,walking?.48:(focus[5]??1.5),focus[1]-57));
- $('inspect').textContent=focus?'全图':'近看';
+ if(focus)cam.position.add(new THREE.Vector3(focus[0]-50,focus[5]??1.5,focus[1]-57));
+ $('inspect').textContent=focus?'全程':'近看';
+ $('inspect').setAttribute('aria-label',focus?'回到全程路线':'近看终点');
  if(end==='storage')$('steps').querySelector('p').textContent=storageOpen?'剖视中 · 上方阶梯已隐藏，内部陈设为示意':arrival.storage;
- routeGroup.visible=!focus;
- $('labels').hidden=!!focus;
+
+ $('labels').hidden=!!focus||!!(mobile&&end);
  $('toggle').hidden=!!focus;
  $('help').classList.toggle('readable',!!focus||zoom>1.17);
  Object.assign(cam,{left:tx-W/2/unit,right:tx+W/2/unit,top:ty+H/2/unit,bottom:ty-H/2/unit});
@@ -2544,21 +1964,21 @@ function draw(anchor){
  $('north').firstElementChild.style.transform='rotate('+Math.atan2(s,c*v)+'rad)';
  $('help').textContent=(tilt===PI/2?'拖动平移':'拖动旋转　·　右键拖动平移')+'　·　滚轮缩放　·　'+(storageOpen?'阶梯下储物间 · 已隐藏上方阶梯':cutaway?'看台下方 · 四个蓝色休息间':focus?'点击重置视角返回全图':'点击地点查看路线');
  $('three').classList.toggle('on',tilt<PI/2&&!cutaway&&!storageOpen);$('topview').classList.toggle('on',tilt===PI/2);
- if(focus)return;
+ if(focus||mobile&&end)return;
  const [cx,cy]=screen(53.5,55.5);Object.assign($('court').style,{left:cx+'px',top:cy+'px',display:labelsOn&&unit>2.3&&cx>44&&cx<W-44&&cy>safeTop+22&&cy<H-safeBottom-22?'':'none'});
  let used=[];
  const priority=id=>id===end?-5:id===start?-4:id==='checkin'?-3:zones[id]?-2:0;
  for(let [id,n,ic,x,z,g] of [...places].sort((a,b)=>priority(a[0])-priority(b[0]))){
   let t=tags[id],pin=id===start||id===end;
   let [px,py]=pin?screen(...nodes[id],.5):screen(x,z,id==='relax'||id==='sofa'?.48:2.8);
-  if((!pin&&!end&&visibleIds&&!visibleIds.has(id))||(!labelsOn&&(!pin||!end))){t.hidden=true;continue}
+  if((!pin&&!end&&visibleIds&&!visibleIds.has(id))||(!labelsOn&&!pin&&!visibleIds)){t.hidden=true;continue}
   const adjacent=id===start?activePath[1]:activePath.at(-2);
   const below=pin&&id!=='rest'&&(id==='entry'&&Math.cos(angle)>0||adjacent&&screen(...nodes[adjacent])[1]<py-3);
   if(mobile&&H<385&&!end&&id==='checkin'&&zoom<=1.2)py+=13;
-  if(pin)py+=(local?29:mobile?20:25)*(below?1:-1);
+  if(pin)py+=(mobile?20:25)*(below?1:-1);
   const compact=!pin&&!visibleIds&&!local&&zoom<1.5&&['A','B','brain1','brain2'].includes(id);
   if(mobile&&!local&&!pin&&!visibleIds&&zoom<1.35&&!zones[id]&&!['checkin','entry','show','open','wc1','wc2','bench'].includes(id)){t.hidden=true;continue}
-  let label=pin?(!end&&id===scanOrigin?'扫码起点 · '+n:local?'起点 · '+n:n):compact&&id.startsWith('brain')&&start.startsWith('brain')?n:compact?({A:'A',B:'B',brain1:'脑暴室 ×2',brain2:'脑暴室 2'})[id]:id==='storage'?'储物间':ic==='cup'?(id==='print'?'打印 / 茶水':'茶水区'):ic==='wc'?'卫生间':n;
+  let label=pin?(mobile?n:!end&&id===scanOrigin?'扫码起点 · '+n:n):compact&&id.startsWith('brain')&&start.startsWith('brain')?n:compact?({A:'A',B:'B',brain1:'脑暴室 ×2',brain2:'脑暴室 2'})[id]:id==='storage'?'储物间':ic==='cup'?(id==='print'?'打印 / 茶水':'茶水区'):ic==='wc'?'卫生间':n;
   if(compact&&id==='brain2'&&start!=='brain1'){t.hidden=true;continue}
   if(!pin&&end){t.hidden=true;continue}
   if(local&&!pin&&id==='print')label='打印 / 茶水';
@@ -2597,14 +2017,14 @@ function draw(anchor){
  }
 }
 function resize(){W=map.clientWidth;H=map.clientHeight;renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(W,H);draw()}
-function reset(top=false){stopLeg();focus=null;revealBays(false);angle=top||mobileView()||end?0:initial;tilt=top?PI/2:mobileView()?1.28:.845;zoom=1;dx=dy=0;draw()}
+function reset(top=false){focus=null;revealBays(false);angle=top||mobileView()||end?0:initial;tilt=top?PI/2:end?1.32:mobileView()?1.28:.845;zoom=1;dx=dy=0;draw()}
 $('topview').onclick=()=>{options(false);reset(true)};
 $('three').onclick=$('fit').onclick=()=>{options(false);reset()};
 for(const id of ['cut','under','north'])$(id).addEventListener('click',()=>options(false));
 $('north').onclick=()=>{angle=0;dx=dy=0;draw()};
 function magnify(f,x=W/2,y=H/2){
- const minZoom=legIndex>=0 ? .6 : mobileView()&&nearby&&!end ? .32 : .66;
- let k=Math.min(legIndex>=0?4:22,Math.max(minZoom,zoom*f))/zoom;zoom*=k;
+ const minZoom=mobileView()&&nearby&&!end ? .32 : .66;
+ let k=Math.min(end?10:22,Math.max(minZoom,zoom*f))/zoom;zoom*=k;
  draw({x,y,k})
 }
 $('plus').onclick=()=>magnify(1.23);$('minus').onclick=()=>magnify(1/1.23);
@@ -2637,17 +2057,18 @@ map.onpointermove=e=>{
   const r=map.getBoundingClientRect();
   dx+=x/2;dy+=y/2;magnify(dist(e)/Math.max(1,dist(old)),(e.clientX+other.clientX)/2-r.left,(e.clientY+other.clientY)/2-r.top);return
  }
- if(legIndex>=0||mobileView()||e.pointerType==='touch'||e.buttons!==1||e.shiftKey||tilt===PI/2){dx+=x;dy+=y}
+ if(mobileView()||e.pointerType==='touch'||e.buttons!==1||e.shiftKey||tilt===PI/2){dx+=x;dy+=y}
  else{angle-=x*.008;tilt=Math.max(.39,Math.min(1.54,tilt+y*.005))}
  draw()
 };
 document.onkeydown=e=>{
- if($('itinerary').open||$('look').open)return;
+
  if(e.key==='Escape'&&document.body.classList.contains('settingsOpen')){options(false);return}
- if(e.key==='Escape'&&legIndex<0&&document.body.classList.contains('expanded')&&!$('search').value){$('directory').click();return}
- if(e.key==='/'&&legIndex<0&&!['INPUT','SELECT'].includes(e.target.tagName)){e.preventDefault();$('search').focus();$('search').select();return}
+ if(e.key==='Escape'&&document.body.classList.contains('expanded')&&!$('search').value){$('directory').click();return}
+ if(e.key==='/'&&!['INPUT','SELECT'].includes(e.target.tagName)){e.preventDefault();$('search').focus();$('search').select();return}
  if(e.key==='Escape'&&e.target===$('search')&&e.target.value)return;
- if(e.key==='Escape')legIndex>=0?showLeg(-1):focus?reset():selectPlace('');if(legIndex>=0&&!['INPUT','SELECT'].includes(e.target.tagName)){if(e.key==='ArrowRight')showLeg(legIndex+1);if(e.key==='ArrowLeft'&&legIndex)showLeg(legIndex-1)}};
+ if(e.key==='Escape')focus?reset():$('clear').click()
+};
 function keyboardHeight(){
  if(window.visualViewport)document.body.style.setProperty('--vh',window.visualViewport.height+'px')
 }
