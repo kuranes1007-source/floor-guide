@@ -20,7 +20,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
---><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>多楼层空间导览 · 本地核对</title>
+--><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>园区导览 · 多楼层地图</title>
 <style>*{box-sizing:border-box}
 :root{--b:#263dd7;--ink:#121b3b;--g:#56647e;--rule:#dce1e9;--lime:#dcff46;--paper:#fffefa;--mono:Consolas,"Courier New",monospace}
 body{margin:0;color:var(--ink);font:14px/1.5 "Segoe UI","Microsoft YaHei",sans-serif;display:flex;height:100vh;height:100dvh;overflow:hidden}
@@ -1355,7 +1355,7 @@ body:not(.routing) #returnSite{display:none}
 <div id="quick"></div><div id="gateChoices" hidden><div>从四楼乘扶梯</div><button data-direction="上行" data-board="westUp">上行去 5 楼</button><button data-direction="下行" data-board="eastDown">下行去 3 楼</button></div>
 <nav id="filters" aria-label="按类型筛选地点"></nav>
 <div id="list" aria-label="选择目的地"></div>
-<footer><span class="checks"></span>本地预览 · 连廊及生活区尺寸为估算</footer></aside>
+<footer><span class="checks"></span>连廊及生活区尺寸为估算，仅供参考</footer></aside>
 <main><div id="map"><svg id="motion" aria-hidden="true"></svg><div id="labels"><div id="court">中庭<small>ATRIUM</small></div></div></div>
 <nav id="regions" aria-label="分区视角"></nav>
 <div id="tapTip"><i data-i="search"></i>点地图放大区域</div>
@@ -3306,7 +3306,7 @@ function shortest(a,b){
 }
 const regions={
  all:[71,154,232,334,'全层'],
- office:[50,54,112,130,'工区内部'],
+ office:[50,54,112,130,'公区内部'],
 ignite:[19,18,41,42,"火药局弄"],
 share:[81,22,45,48,"始版桥"],
 make:[20,96,43,36,"纸成巷"],
@@ -3334,12 +3334,12 @@ const showGates=makeGates(id=>choose(id));
  if(id==='stairs4'&&region!==id)previousArea=region;
  region=id;nearby=false;category=-1;$('search').value='';list();$('list').scrollTop=0;options(false);reset(tilt===PI/2);window.mapNav?.after(record)
 }
-for(const [id,title] of [['all','全层'],['office','工区内部'],['outside','工区外部']]){
+for(const [id,title] of [['all','全层'],['office','公区内部'],['outside','公区外部']]){
  const b=document.createElement('button');b.dataset.region=id;b.textContent=title;
  b.onclick=()=>selectRegion(id);$('regions').append(b)
 }
 const subArea=document.createElement('select');subArea.id='subArea';
-subArea.setAttribute('aria-label','放大查看工区外部区域');
+subArea.setAttribute('aria-label','放大查看公区外部区域');
 function updateMenu(area){
  if(subArea.dataset.area===area)return;
  subArea.dataset.area=area;subArea.replaceChildren();
@@ -3879,7 +3879,7 @@ if(scanOrigin){
  const input=$('aFind').querySelector('input'), tabs=[...pane.querySelectorAll('[data-fl]')];
  pane.querySelector('.aMark').innerHTML=document.querySelector('header .brand').outerHTML.replace('id="eyes"','');
  const frames={
- all:['分层全景',null],stack:['宿舍楼',null],office:['社区工区',[50,55,109,125]],bridge:['公共连廊',[64,137,222,76]],
+ all:['分层全景',null],stack:['宿舍楼',null],office:['社区公区',[50,55,109,125]],bridge:['公共连廊',[64,137,222,76]],
  round4:['圆形回廊',[-25,132,39,54]],parcel4:['快递休息区',[160.5,137,22,73]],passage:['食堂通道',[50,226,108,159]],
  seats:['就餐区',[-1,291,36,54]],counter:['供餐区',[17,302,36,31]],foodLift:['食堂电梯厅',[52,298,24,27]],
  gate:['手扶梯',[88.5,119,37,18]],dorm:['住宿区',[163.45,236,48,135]],kitchen:['生活区',[165,280,44,46]],food:['食堂',[22.5,291,84,56]],
@@ -3892,7 +3892,7 @@ if(scanOrigin){
  const data={
  all:['多楼层总览','虚线标注直梯与扶梯的投影位置。3F、6F 仅展示宿舍区，楼层间距已拉开。',['stack','office','bridge','gate']],
  6:['6F · 宿舍区','上端是窗和横廊。下端经过 8620，走到 8621-A 旁的端窗。',['head','lift','tail','stack']],
- 4:['4F · 社区与宿舍','黑门旁已封闭。沿左侧走廊出黑门，经临窗座位和快递站去工区。',['dorm','office','gate','food']],
+ 4:['4F · 社区与宿舍','黑门旁已封闭。沿左侧走廊出黑门，经临窗座位和快递站去公区。',['dorm','office','gate','food']],
  3:['3F · 宿舍区','电梯厅旁是 8333。门位按视频估算，未核实的房内布局留空。',['head','lift','tail','stack']]
  };
  const floorY={1:-229,3:-107,4:0,6:170},palette={1:"#243fd1",3:'#b5481e',4:'#243fd1',6:'#047769'};
@@ -4068,7 +4068,7 @@ const sitePlaces=['pair','coffee','four','moving'].map((id,i)=>({id,title:stops[
 const topPlaces=['entry','checkin','show','dining','parcel','dorm']
 for(const id of new Set([...topPlaces,...places.map(p=>p[0])])){
  if(id==='outerLift'||!nodes[id]||!names[id]||!shortest('outerLift',id).length)continue
- sitePlaces.push({id,title:id==='entry'?'开发者社区':names[id],floor:4,keywords:id==='entry'?'社区主入口 四楼社区 工区 办公区 4F社区':aliases[id]||''})
+ sitePlaces.push({id,title:id==='entry'?'开发者社区':names[id],floor:4,keywords:id==='entry'?'社区主入口 四楼社区 公区 办公区 4F社区':aliases[id]||''})
 }
 const gPicker=$('gPicker'),gQuery=$('gQuery'),gResults=$('gResults')
 const normalizeSite=s=>s.normalize('NFKC').toLowerCase().replace(/\s+/g,'')
@@ -4601,7 +4601,7 @@ $('leaveRoom').onclick=()=>chooseTrip('to',room.n,'')
  const rad=Math.PI/180;
  const pickerItems=[
   ['all','','3D 全图'],['1','','1F 园区入口'],['all','stack','宿舍分层对照'],
-  ['4','','4F 全层'],['4','office','社区工区'],['4','bridge','公共连廊'],['4','gate','手扶梯'],
+  ['4','','4F 全层'],['4','office','社区公区'],['4','bridge','公共连廊'],['4','gate','手扶梯'],
   ['4','round4','圆形回廊'],['4','parcel4','快递休息区'],['4','passage','食堂通道'],['4','food','9 号楼食堂'],
   ['4','dorm','4F 住宿区'],['4','kitchen','共享厨房'],
   ['6','','6F 宿舍区'],['3','','3F 宿舍区']
@@ -4683,7 +4683,7 @@ $('leaveRoom').onclick=()=>chooseTrip('to',room.n,'')
   if(part.startsWith('trip|')){setTrip();ids=[]}
   else if(mode==='1')showSite()
   else {
-  if(part==='stack'){title='8 号楼 · 分层对照';desc='三个梯厅上下对齐。展开间距为示意，未建五楼。';ids=['all','6','4','3']}
+  if(part==='stack'){title='8 号楼 · 分层对照';desc='三个梯厅上下对齐。楼层间距仅作示意，地图未展示五楼。';ids=['all','6','4','3']}
   if(part==='gate'){title='4F · 手扶梯';desc='靠连廊到达四楼，靠挑空从四楼出发。左侧上行，右侧下行。';ids=['all','bridge','office','dorm']}
   if(mode==='4'&&part==='dorm')ids=['head','lift','kitchen','bridge']
   if(mode==='4'&&part==='head'){desc='两间小房上方已封闭，左侧短廊通往黑门。';title='4F · 黑门出口'}
@@ -4691,13 +4691,13 @@ $('leaveRoom').onclick=()=>chooseTrip('to',room.n,'')
   if(mode==='4'&&!part)desc='点击区域放大，或进入四楼导航查看步行路线。'
   if(mode==='4'&&part==='dorm')desc='左侧走廊上端通往黑门，下端通往共享厨房。'
   if(part==='lift')desc='两侧走廊在这里相通。直梯厅旁是 '+({3:'8333',4:'8428',6:'8631 和 8630'})[mode]+'。'
-  if(part==='office')desc='主入口在工区下方。进玻璃门后，左侧红柜旁是入住登记点。'
+  if(part==='office')desc='主入口在地图中公区的下方。进玻璃门后，左侧红柜旁是入住登记点。'
   if(part==='bridge')desc='左侧是圆形回廊，右侧经快递站和临窗座位通往宿舍。'
   if(part==='kitchen')desc='中间是共享厨房，右侧是洗衣房，多媒体室在下方。'
   if(part==='food')desc='从食堂玻璃门进入，沿窗经过电梯厅抵达用餐区。'
   if(isolatedSpace==='office'){
    ids=districts;
-   if(part!=='office')desc='点下方区域切换，或返回社区工区查看整体布局。'
+   if(part!=='office')desc='点下方区域切换，或返回社区公区查看整体布局。'
   }
   if(part==='bridge')ids=['round4','gate','parcel4'];
   if(part==='round4'){desc='环形挑空旁是两部直梯。';ids=['bridge','gate','parcel4']}
@@ -4806,7 +4806,7 @@ $('leaveRoom').onclick=()=>chooseTrip('to',room.n,'')
   if(mode==='all'){
    for(let f of [6,4,3])pin(163.45,232,f,f+'F · '+(f===4?'住宿区':'宿舍'),()=>configure(f,f===4?'dorm':''),'big',palette[f],5,-9)
    if(part!=='stack'){
-    pin(45,49,4,'4F · 社区工区',()=>configure(4,'office'),'big')
+    pin(45,49,4,'4F · 社区公区',()=>configure(4,'office'),'big')
     pin(87,119,4,'扶梯',()=>configure(4,'gate'))
     pin(19,293,4,'9 号楼食堂',()=>configure(4,'food'))
    }
@@ -4832,7 +4832,7 @@ $('leaveRoom').onclick=()=>chooseTrip('to',room.n,'')
     }
     return
    }
-   for(const [x,z,n,d] of [[50,46,'社区工区','office'],[87,119,'手扶梯','gate'],[163,231,'住宿区','dorm'],[26,290,'食堂','food'],[-22,130,'圆形回廊','round4'],[164,114,'快递站','parcel4'],[59,167,'食堂通道','passage'],[165,280,'共享厨房','kitchen'],[155,172,'黑门','head'],[45,111,'主入口','office']]){
+   for(const [x,z,n,d] of [[50,46,'社区公区','office'],[87,119,'手扶梯','gate'],[163,231,'住宿区','dorm'],[26,290,'食堂','food'],[-22,130,'圆形回廊','round4'],[164,114,'快递站','parcel4'],[59,167,'食堂通道','passage'],[165,280,'共享厨房','kitchen'],[155,172,'黑门','head'],[45,111,'主入口','office']]){
     if(isolatedSpace&&parentSpace(d)!==isolatedSpace&&!(part==='bridge'&&['round4','parcel4','gate'].includes(d)))continue;
     if(part===d||d==='dorm'&&unitA>3.28||d==='head'&&part==='head')continue;
     pin(x,z,4,n,()=>configure(4,d),d==='dorm'?'big':'')
@@ -4898,7 +4898,7 @@ $('leaveRoom').onclick=()=>chooseTrip('to',room.n,'')
  $('aFind').onsubmit=e=>{
   e.preventDefault();const query=input.value.toUpperCase().replace(/[\s-]/g,'');
   let obj=apartmentDoors.find(o=>o.n.replace('-','')===query||(query==='8621'&&o.n==='8621-A'))
-  if(!obj){$('aStatus').textContent='未核对到这个门牌，请检查楼层与号码。';return}
+  if(!obj){$('aStatus').textContent='未找到这个门牌，请检查楼层与号码。';return}
   input.blur();configure(obj.f,'',obj)
  }
  function scale(k,x=w/2+centerOffset,y=h/2){
