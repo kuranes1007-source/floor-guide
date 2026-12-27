@@ -1186,6 +1186,163 @@ body.atlasParent #browseTools #guideBack{padding:0 11px}
 #atlas #aTools #aTags[aria-pressed=true]{background:#e3eaff;color:#1537c7}
 #atlas #aTools #aTags[aria-pressed=false]{text-decoration:line-through;color:#63728a}
 @media(max-height:550px){#atlas .aPin.district{font-size:11px;padding:2px 4px;min-height:24px}}
+#gLine,#gControls,#atlas[data-level="1"] :is(#aActions,#aChips){display:none}
+#atlas[data-level="1"] #gLine{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#atlas[data-level="1"]:not(.orient) #gControls{display:grid;gap:9px}
+#gGates,#gButtons,#atlas #gChoose{display:flex;align-items:center;gap:5px;font-size:14px;font-weight:700}
+#atlas #gControls button{min-height:43px;border-radius:9px;color:#1f369d}
+#atlas #gButtons button,#atlas #gGates button{flex:1;background:#eef2fe;font-size:14px}
+#atlas #gGates button[aria-pressed=true]{background:#253fd0;color:white}
+#atlas #gChoose{padding:0 9px;background:white;border:1.5px solid #213376;min-width:0;text-align:left}
+#gName{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#12214a}
+#gChoose span,#gGates span{color:#596987}
+#atlas #gControls #gContinue{background:#263fd6;color:white;font-size:15px;padding:6px 8px}
+#atlas[data-level="1"] .aPin.num{font:700 13px system-ui;color:#384f68;background:#ffffffa6}
+#gPicker{width:min(430px,95vw);max-width:96vw;background:#fffefa;color:#15234b;margin:auto;padding:14px;border-radius:18px;border:2px solid #13214c;box-shadow:3px 4px #12204b}
+#gPicker[open]{display:flex;flex-direction:column;gap:10px;height:min(610px,78dvh)}
+#gPicker::backdrop{background:#101e445e}
+#gPicker>div{display:flex;align-items:center;justify-content:space-between;font-size:19px}
+#gDismiss{width:42px;border-radius:10px;background:#edf1fc;font-size:22px}
+#gQuery{width:100%;flex:none;font:16px system-ui;padding:11px;border:1.5px solid #203fca;border-radius:10px;background:white;color:#15234b}
+#gResults{overflow:auto;overscroll-behavior:contain}
+#gResults h3{font-size:13px;color:#50628b;margin:12px 0 4px}
+#atlas #gResults button{display:flex;width:100%;align-items:center;gap:10px;text-align:left;padding:0 8px;min-height:45px;border-bottom:1px solid #dee6f4;font-size:15px;border-radius:6px}
+#gResults button:not([aria-pressed=true]):hover{background:#ecf1ff}
+#gResults small,#gLevel{color:#203da8;background:#e6edff;padding:3px 6px;border-radius:5px;font-weight:800}
+@media(max-width:800px),(max-height:550px){
+ #atlas[data-level="1"]:not(.orient) #gControls{grid-template-columns:37% minmax(0,1fr);gap:6px;width:100%}
+ #gButtons,#gContinue{grid-column:1/-1}
+ #atlas .aTabs button{padding:0 3px}
+ #atlas[data-level="1"] .aPin.num{font-size:11px}
+ #atlas #gChoose{padding:0 5px}
+ #atlas #gGates button{padding:0 2px}
+ #gGates{gap:3px}
+}
+@media(max-height:550px){
+ #atlas[data-level="1"]:not(.orient) #gControls{display:flex;flex:1;flex-wrap:wrap}
+ #gGates{min-width:105px;flex:1}
+ #atlas #gChoose{min-width:165px;flex:1}
+ #gButtons{min-width:170px;flex:1}
+ #atlas #gControls #gContinue{min-width:154px;flex:1}
+ #gPicker[open]{height:94dvh}
+}
+#returnSite{position:absolute;top:12px;left:10px;z-index:6;background:white;color:#2441c6;font-weight:750;font-size:14px;border:1px solid #162554;box-shadow:2px 2px #162554;border-radius:10px;height:42px;padding:0 10px}
+#atlas[data-level="1"] #aBack small{display:none}
+@media(min-width:801px){#returnSite{top:78px}}
+body:not(.routing) #returnSite{display:none}
+@media(max-height:550px) and (min-width:560px){
+ #returnSite{left:auto;right:12px;top:auto;bottom:12px}
+ #atlas #gControls #gContinue{font-size:13px;min-width:152px}
+}
+@media(min-width:801px) and (min-height:551px){
+ #atlas[data-level="1"] #aPanel .aRow{display:grid;grid-template-columns:auto 1fr auto}
+ #atlas[data-level="1"] #aBack{padding:0 8px}
+ #atlas[data-level="1"] #aBack span{display:none}
+ #atlas[data-level="1"] #aTitle{font-size:15px;letter-spacing:-.25px}
+ #atlas[data-level="1"] #aAngle{padding:0 7px}
+}
+#atlas #gResults button{justify-content:flex-start}
+@media(max-width:800px) and (min-height:551px), (max-width:559px){
+ body.routing:has(#returnSite:not([hidden])) #welcomeHint{left:108px;transform:none;width:calc(100% - 120px);padding:7px 9px;font-size:13px}
+ body.routing:has(#returnSite:not([hidden])) #welcomeHint strong{font-size:15px}
+}
+@media(min-width:560px) and (max-width:680px) and (max-height:550px){
+ #returnSite{bottom:92px}
+}
+#atlas #cPlan,#atlas #cNext,#atlas #planGo,#atlas #goRoom{background:#253fd6;color:white;padding:0 14px;border-radius:10px}
+#atlas #cPlan{margin-left:auto;white-space:nowrap}
+#atlasHead .aTabs{margin-left:auto}
+#atlas.navigating #gLine{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#cRoute,#planFields,#planGo,#atlas.navigating :is(#aActions,#aChips,#toGuide),#atlas.navigating[data-level="1"]:not(.orient) #gControls{display:none}
+#atlas.navigating:not(.orient) #cRoute,#gPicker.planning #planFields,#cRoom:not([hidden]){display:grid;gap:7px}
+#gPicker.planning #planGo{display:block;flex:none}
+#planFields{grid-template-columns:1fr 1fr}
+#planFields button,#cEnds button,#cActions button,#cFloors button,#cRoom button{border-radius:9px;background:#edf2ff;color:#192f91;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 6px;font-size:14px}
+#atlas #cFloors [aria-pressed=true],#atlas #planFields [aria-pressed=true]{background:#243fd1;color:white}
+#atlas button:disabled{opacity:.45;cursor:default}
+#cEnds{display:grid;grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr);gap:4px}
+#atlas #cEnds #cTo{background:#fff0df;color:#9c340e}
+#atlas #cSwap{font-size:21px;background:white;border:1px solid #c0cee5}
+#cFloors,#cActions{display:flex;gap:5px}
+#cFloors button,#cActions button{flex:1}
+#atlas #cNext{flex:1.6}
+#cRoom{grid-template-columns:1fr 1fr;margin-bottom:7px}
+#atlas.navigating #aBack small{display:none}
+#atlas.navigating .aTabs button:disabled{display:none}
+#atlas.navigating #aTitle{font-size:16px}
+@media(min-width:801px) and (min-height:551px){
+ #cEnds{grid-template-columns:minmax(0,1fr) 44px}
+ #cEnds #cSwap{grid-area:1/2/3/3}
+ #cEnds #cTo{grid-area:2/1}
+ #atlas.navigating #aPanel .aRow{display:grid;grid-template-columns:auto 1fr auto}
+ #atlas.navigating #aBack{padding:0 8px}
+ #atlas.navigating #aBack span{display:none}
+ #atlas.navigating #aAngle{padding:0 6px}
+ #atlas.navigating #aTitle{font-size:15px}
+}
+@media(max-width:1050px){#atlas .aTabs button{padding-inline:8px}}
+@media(max-width:800px),(max-height:550px){
+ #atlas #cPlan{font-size:14px;padding:0 8px}
+ #atlas #toGuide{font-size:12px;padding:0 5px}
+ #atlas .aTabs button{padding-inline:2px}
+ #atlas.navigating #aPanel{padding-block:8px}
+ #atlas.navigating #aDesc{margin-block:4px}
+ #atlas.navigating #atlasHead .aTabs{display:none}
+ #atlas.navigating #atlasHead{display:none}
+ #atlas.navigating #aTools{top:12px}
+ #atlas.navigating #cRoute{width:100%}
+}
+@media(max-width:365px){#atlas .aTabs button,#atlas #cPlan{font-size:12px}#atlas #cPlan{padding-inline:5px}#atlasHead{gap:4px;padding-inline:5px}}
+@media(max-height:550px){
+ #atlas.navigating:not(.orient) #cRoute{grid-template-columns:1.25fr 1fr;flex:1;min-width:330px}
+ #cEnds{grid-column:1/-1}
+ #atlas #cActions button,#atlas #cFloors button{font-size:12px;padding:0 4px}
+}
+#visitor,#atlas[data-level="1"]:not(.navigating) #atlasHead{display:none}
+#atlas[data-level="1"]:not(.navigating) #visitor{display:grid;grid-template-columns:auto minmax(235px,320px) minmax(220px,360px) auto;align-items:center;justify-content:space-between;padding:14px 2%;gap:12px;background:#fffefa;border-bottom:1px solid #172244}
+#atlas #visitor button{min-height:44px;border-radius:10px;padding:0 9px;color:#1937a6;font-size:15px}
+#atlas #visitor #gGates button[aria-pressed=true]{color:white}
+#atlas #visitor #vOther{flex:1.5}
+#atlas #visitor #vBrowse{background:#edf2ff;font-size:14px}
+#atlas #visitor #gChoose{gap:10px;border-color:#3045bb}
+#atlas #visitor #gName{color:#15224a;font-size:17px}
+#atlas #gGates span,#atlas #gChoose span{font-size:14px}
+#atlas #gControls #gContinue{min-height:48px;font-weight:800}
+#atlas.communityArrival #cEnds{display:none}
+#atlas.communityArrival #cNext{font-size:14px;padding:0 5px}
+#atlas[data-level="1"]:not(.navigating) #aPanel .aRow{display:flex}
+#atlas[data-level="1"]:not(.navigating) #aTitle{flex:1}
+@media(max-width:950px),(max-height:550px){#visitor .aBrand{display:none!important}
+#atlas[data-level="1"]:not(.navigating) #visitor{grid-template-columns:1fr 1fr auto;padding:6px 10px;gap:7px}}
+@media(max-width:800px) and (min-height:551px),(max-width:600px){
+ #atlas[data-level="1"]:not(.navigating) #visitor{grid-template-columns:1fr auto;padding:calc(8px + env(safe-area-inset-top)) 10px 9px;gap:7px}
+ #atlas #visitor #gGates{grid-column:1/-1;gap:6px;padding-left:9px}
+ #atlas #visitor button{padding:0 6px}
+ #atlas #visitor #gChoose{padding:0 8px}
+ #atlas[data-level="1"]:not(.navigating) #aTools{top:calc(125px + env(safe-area-inset-top))}
+ #atlas[data-level="1"]:not(.navigating) #aDesc,#atlas.communityArrival #aDesc{font-size:15px;line-height:1.5;color:#344666}
+ #atlas[data-level="1"]:not(.navigating) #aBack span{display:none}
+ #atlas[data-level="1"]:not(.navigating) #aBack{padding:0 8px}
+ #atlas[data-level="1"]:not(.navigating) #aTitle{font-size:18px}
+}
+@media(max-height:550px){#atlas #visitor button{padding:0 4px;font-size:13px}}
+#atlas.communityArrival #cFloors{display:grid;grid-template-columns:1fr 1fr}
+@media(max-width:800px),(max-height:550px){
+ #atlas.communityArrival #cFloors{grid-template-columns:.85fr 1.1fr 1fr 1.1fr}
+ #atlas.communityArrival #cFloors button{padding:0 2px;font-size:clamp(12px,3.7vw,14px)}
+}
+@media(max-height:550px){#atlas.communityArrival #cRoute{grid-template-columns:1fr}#atlas.communityArrival #cFloors button{font-size:12px}}
+/* Keep the elevator and walking instructions visible when a phone turns sideways. */
+@media(max-height:550px) and (min-width:560px){
+ #atlas:is(.navigating,[data-level="1"]):not(.orient) #aDesc{display:block;flex:1 1 240px;font-size:13px;line-height:1.35;margin:0}
+ #atlas[data-level="1"]:not(.navigating,.orient) #gControls{flex:1 1 390px}
+ #atlas.navigating:not(.orient) #cRoute{min-width:305px}
+ #atlas #visitor #gGates{min-width:0}
+ #atlas #visitor #gGates button{white-space:nowrap}
+ #atlas.navigating #cActions button{padding-inline:3px}
+}
+#atlas.communityArrival #cNext{font-size:13px;padding-inline:3px}
+#atlas #gQuery{font-size:16px}
 </style></head><body>
 <aside>
 <header><svg class="brand" viewBox="0 0 48 48" aria-hidden="true" shape-rendering="crispEdges"><path fill="#111833" d="M0 0h48v48H0z"/><path fill="#ff6048" d="M2 2h21v21H2z"/><path fill="#55d9ff" d="M25 2h21v21H25z"/><path fill="#5046ee" d="M2 25h21v21H2z"/><path fill="#ffe036" d="M25 25h21v21H25z"/><path fill="white" id="eyes" d="M7 6h5v6H7zm8 0h5v6h-5zm14 0h5v6h-5zm8 0h5v6h-5zM7 29h5v6H7zm8 0h5v6h-5zm14 0h5v6h-5zm8 0h5v6h-5z"/><path fill="#111833" d="M9 6h3v3H9zm8 0h3v3h-3zM31 6h3v3h-3zm8 0h3v3h-3zM9 29h3v3H9zm8 0h3v3h-3zm14 0h3v3h-3zm8 0h3v3h-3z"/></svg><div>空间导览<small>4F  SPACE GUIDE</small></div><svg class="trail" viewBox="0 0 96 80" aria-hidden="true" shape-rendering="crispEdges"><path d="M8 80V56h26V33h30" stroke="#92bcff" stroke-width="2" stroke-dasharray="4 5"/><path d="M48 26h12v-6h23v23h-6v12h-6V43h-6v6h-6v6h-6v-6h-6v-6h6v-6h6v-5H48z" fill="#101838" transform="translate(2 3)"/><path d="M50 22h29v29h-7V34h-6v6h-6v6h-6v6h-6v-6h-5v-5h6v-6h6v-6h-5z" fill="#dcff3c"/><path fill="#62dcff" d="M16 10h4v5h5v4h-5v5h-4v-5h-5v-4h5zM60 62h4v4h-4z"/><path fill="white" d="M29 51h10v10H29zM81 8h4v4h-4z"/></svg></header>
@@ -1225,16 +1382,28 @@ body.atlasParent #browseTools #guideBack{padding:0 11px}
 <button id="inspect">近看</button>
 <button id="clear" aria-label="清除路线" title="清除路线"><i data-i="close"></i></button>
 </div>
-<button id="recenter" hidden><i data-i="fit"></i>全程</button>
+<button id="returnSite" hidden>‹ 返回一楼</button><button id="recenter" hidden><i data-i="fit"></i>全程</button>
 </main>
 <div id="atlas" hidden>
  <div id="atlasHead"><div class="aBrand"><div class="aMark"></div><div>空间导览<small>SPACE GUIDE</small></div></div>
  <div class="aTabs" role="group" aria-label="切换楼层">
- <button data-fl="all">3D 全图</button><button data-fl="6">6F</button><button data-fl="4">4F</button><button data-fl="3">3F</button>
+ <button data-fl="all">3D 全图</button><button data-fl="6">6F</button><button data-fl="4">4F</button><button data-fl="3">3F</button><button data-fl="1">1F</button>
  </div>
- <button id="toGuide">四楼导航 <span>↗</span></button></div>
- <div id="world"><div id="aPins"></div></div>
- <div id="aPanel"><div class="aRow"><button id="aBack" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>返回<small id="aPrevious"></small></span></button><strong id="aTitle" aria-live="polite"></strong><button id="aAngle" aria-controls="aOrbit" aria-expanded="false">调视角</button></div><div id="aDesc"></div><div id="aChips"></div>
+ <button id="cPlan">跨层导航</button><button id="toGuide">四楼导航 <span>↗</span></button></div>
+ <div id="visitor"><div class="aBrand"><div class="aMark"></div><div>园区导览<small>SPACE GUIDE</small></div></div><div id="gGates" role="group" aria-label="选择出发门"><span>出发地</span><button data-gate="street">东门</button><button data-gate="south">南门</button><button id="vOther">其他地点</button></div>
+<button id="gChoose" aria-haspopup="dialog"><span>目的地</span><strong id="gName"></strong><small id="gLevel"></small><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></button>
+<button id="vBrowse">看全图</button></div><div id="world"><svg id="gLine" aria-hidden="true"></svg><div id="aPins"></div></div>
+ <div id="aPanel"><div class="aRow"><button id="aBack" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>返回<small id="aPrevious"></small></span></button><strong id="aTitle" aria-live="polite"></strong><button id="aAngle" aria-controls="aOrbit" aria-expanded="false">调视角</button></div><div id="aDesc"></div><div id="gControls">
+<div id="gButtons"><button id="gStart"></button><button id="gFull"></button><button id="gEnd"></button></div><button id="gContinue"></button></div>
+<dialog id="gPicker" aria-label="选择目的地"><div><strong>你要去哪里？</strong><button id="gDismiss" aria-label="关闭地点选择">×</button></div>
+<nav id="planFields"><button id="pickFrom"></button><button id="pickTo"></button></nav>
+<input type="search" aria-label="搜索地点或门牌号" id="gQuery" placeholder="搜登记点、咖啡厅、会议室…" autocomplete="off">
+<section id="gResults"></section><button id="planGo">查看路线</button></dialog>
+<div id="cRoute">
+<div id="cEnds"><button id="cFrom"></button><button id="cSwap" aria-label="交换起点和终点">⇄</button><button id="cTo"></button></div>
+<div id="cFloors"></div><div id="cActions"><button id="cExit">退出路线</button><button id="cNext"></button></div>
+</div><div id="cRoom" hidden><button id="leaveRoom">从这里出发</button><button id="goRoom">去这里</button></div>
+<div id="aChips"></div>
  <div id="aActions"><button id="aSwitch" aria-haspopup="dialog">换区域 <span>⌃</span></button><form id="aFind"><input required autocomplete="off" type="search" placeholder="门牌，如 8621-A" aria-label="门牌号"><button>定位</button></form></div>
  <div id="aOrbit" hidden>
   <div class="orbitTip">左右拖动旋转，上下拖动调整俯仰</div>
@@ -3704,7 +3873,7 @@ if(scanOrigin){
 
 
 
-;(()=>{
+;const campusEdges=links;(()=>{
  const pane=$('atlas'),view=$('world'),pins=$('aPins'),target=new THREE.Vector3(),camera=new THREE.OrthographicCamera(-1,1,1,-1,.5,1400);
  camera.layers.enable(2);camera.layers.enable(3)
  const input=$('aFind').querySelector('input'), tabs=[...pane.querySelectorAll('[data-fl]')];
@@ -3721,12 +3890,12 @@ if(scanOrigin){
  const officeAt=(x,z)=>x<30&&z>47&&z<78?'source':z<54?x<50?'ignite':'share':x<50?'make':'explore';
  const mealAt=(x,z)=>x<11?'seats':x<41?'counter':'foodLift';
  const data={
- all:['多楼层总览','虚线连接宿舍直梯。3F、6F 仅展示宿舍区，楼层间距已拉开。',['stack','office','bridge','gate']],
+ all:['多楼层总览','虚线标注直梯与扶梯的投影位置。3F、6F 仅展示宿舍区，楼层间距已拉开。',['stack','office','bridge','gate']],
  6:['6F · 宿舍区','上端是窗和横廊。下端经过 8620，走到 8621-A 旁的端窗。',['head','lift','tail','stack']],
  4:['4F · 社区与宿舍','黑门旁已封闭。沿左侧走廊出黑门，经临窗座位和快递站去工区。',['dorm','office','gate','food']],
  3:['3F · 宿舍区','电梯厅旁是 8333。门位按视频估算，未核实的房内布局留空。',['head','lift','tail','stack']]
  };
- const floorY={3:-107,4:0,6:170},palette={3:'#b5481e',4:'#243fd1',6:'#047769'};
+ const floorY={1:-229,3:-107,4:0,6:170},palette={1:"#243fd1",3:'#b5481e',4:'#243fd1',6:'#047769'};
  let lastTap=null, mode='all',part='',yaw,tiltA,zoomA,ox,oy,unitA,w,h,flat=false,room=null,gesture=null;
  let atlasTags=true,centerOffset=0;
  const touch=new Map(), compact=()=>innerWidth<=800||innerHeight<=550;
@@ -3737,6 +3906,623 @@ if(scanOrigin){
   const wire=new THREE.Line(geom,new THREE.LineDashedMaterial({color:0x254bce,dashSize:2.1,gapSize:1.45}));wire.computeLineDistances();axis.add(wire)
  }
  // Record destinations, not every mouse move. Freeze the outgoing camera at departure.
+ // Site drawing in metres. Anchor 4# west edge, front wall and 7# bay pitch.
+const footprints=[[[24.43, 119.22], [39.11, 119.22], [39.11, 126.11], [41.57, 132.02], [41.34, 132.12], [44.71, 140.22], [32.89, 145.14], [30.17, 138.59], [29.94, 138.68], [24.43, 125.44]], [[50.15, 119.85], [50.15, 132.65], [58.3, 132.65], [58.3, 141.3], [71.6, 141.3], [71.6, 119.6], [57.24, 119.6], [57.24, 119.85]], [[58.55, 154.7], [58.55, 165.83], [58.3, 165.83], [58.3, 178.5], [71.6, 178.5], [71.6, 164.15], [71.35, 164.15], [71.35, 157.05], [63.45, 157.05], [63.45, 154.7]], [[142.22, 196.4], [133.35, 197.18], [133.56, 199.57], [131.22, 199.77], [131.14, 198.88], [108.93, 200.82], [109.01, 201.72], [106.64, 201.92], [106.43, 199.53], [97.59, 200.31], [98.97, 216.15], [107.84, 215.37], [107.66, 213.28], [109.8, 213.09], [109.98, 215.18], [132.6, 213.2], [132.41, 211.11], [134.55, 210.93], [134.74, 213.02], [143.6, 212.24]], [[186.2, 94.55], [186.2, 81.95], [182.35, 81.95], [182.35, 78.15], [186.2, 78.15], [186.2, 57.75], [182.35, 57.75], [182.35, 54.0], [186.2, 54.0], [186.2, 41.35], [163.8, 41.35], [163.8, 54.8], [166.6, 54.8], [166.6, 58.9], [163.8, 58.9], [163.8, 77.0], [166.6, 77.0], [166.6, 81.0], [163.8, 81.0], [163.8, 94.55]], [[186.2, 130.85], [186.2, 143.45], [182.35, 143.45], [182.35, 147.25], [186.2, 147.25], [186.2, 167.65], [182.35, 167.65], [182.35, 171.45], [186.2, 171.45], [186.2, 184.05], [163.8, 184.05], [163.8, 171.75], [166.6, 171.75], [166.6, 166.5], [163.8, 166.5], [163.8, 148.4], [166.6, 148.4], [166.6, 143.2], [163.8, 143.2], [163.8, 130.85]], [[28.25, 68.35], [15.45, 68.35], [15.45, 61.26], [15.2, 61.26], [15.2, 38.5], [28.5, 38.5], [28.5, 59.58], [28.25, 59.58]], [[35.85, 51.55], [35.85, 38.75], [42.94, 38.75], [42.94, 38.5], [65.7, 38.5], [65.7, 51.8], [44.62, 51.8], [44.62, 51.55]], [[52.65, 65.2], [57.55, 65.2], [57.55, 67.55], [65.45, 67.55], [65.45, 74.65], [65.7, 74.65], [65.7, 91.4], [52.4, 91.4], [52.4, 76.32], [52.65, 76.32]], [[45.05, 84.35], [45.05, 97.15], [37.95, 97.15], [37.95, 97.4], [15.2, 97.4], [15.2, 84.1], [36.27, 84.1], [36.27, 84.35]], [[102.65, 68.35], [89.85, 68.35], [89.85, 61.26], [89.6, 61.26], [89.6, 44.5], [102.9, 44.5], [102.9, 59.58], [102.65, 59.58]], [[110.25, 51.55], [110.25, 38.75], [117.34, 38.75], [117.34, 38.5], [140.1, 38.5], [140.1, 51.8], [119.02, 51.8], [119.02, 51.55]], [[127.05, 65.2], [131.95, 65.2], [131.95, 67.55], [139.85, 67.55], [139.85, 74.65], [140.1, 74.65], [140.1, 91.4], [126.8, 91.4], [126.8, 76.32], [127.05, 76.32]], [[119.45, 84.35], [119.45, 97.15], [112.35, 97.15], [112.35, 97.4], [89.6, 97.4], [89.6, 84.1], [110.67, 84.1], [110.67, 84.35]], [[102.65, 149.45], [89.85, 149.45], [89.85, 142.35], [89.6, 142.35], [89.6, 125.6], [102.9, 125.6], [102.9, 140.68], [102.65, 140.68]], [[110.25, 132.65], [110.25, 119.85], [117.34, 119.85], [117.34, 119.6], [140.1, 119.6], [140.1, 132.9], [119.02, 132.9], [119.02, 132.65]], [[127.05, 146.3], [131.95, 146.3], [131.95, 148.65], [139.85, 148.65], [139.85, 155.74], [140.1, 155.74], [140.1, 172.5], [126.8, 172.5], [126.8, 157.42], [127.05, 157.42]], [[119.45, 165.45], [119.45, 178.25], [112.35, 178.25], [112.35, 178.5], [89.6, 178.5], [89.6, 165.2], [110.67, 165.2], [110.67, 165.45]]],kx=100/50.5,kz=150.4/81.1,gx=x=>(x-89.6)*kx,gz=z=>(z-37)*kz;
+const ground=new THREE.Group(),links=new THREE.Group();
+scene.add(ground,links);ground.visible=links.visible=false;
+ground.position.set(gx(0)-50,0,gz(0)-57);ground.scale.set(kx,kx,kz);
+for(const [x,z,c] of [[-40,131.15,blue],[88.5,119.5,0xea7431]]){
+ const wire=new THREE.Line(new THREE.BufferGeometry().setFromPoints([floorY[1]+9,0].map(y=>new THREE.Vector3(x-50,y,z-57))),new THREE.LineDashedMaterial({color:c,dashSize:3,gapSize:2}));
+ wire.computeLineDistances();links.add(wire)
+}
+function buildSite(){
+ const offset=root.children.length,W=0xfffdf4,G=0x9dbeaf,C=0x6389a5,Y=0xffba27,R=0xe85834;
+ const slab=(x,z,w,d,c,y=-.1)=>box(x,z,w,d,.09,c,y);
+ slab(11,34,202,160,0xe1ebdf,-.45);slab(58,192,110,37,0xe1ebdf,-.45)
+ for(const [x,z,w,d] of [[15,95,198,25],[72,116,17,107],[87,179,71,18],[141,38,21,144],[153,114,36,16],[74,214,31,26],[119,91,24,7],[89,119,21,7]])slab(x,z,w,d,0xf5f1e8,-.24)
+ for(let x=20;x<211;x+=4)slab(x,98,.045,20,0xdadad5,-.22)
+ for(let z=121;z<181;z+=4)slab(72,z,17,.05,0xdadad5,-.22)
+ for(const [x,z,w,d] of [[144,102,70,8],[144,37,8,155],[47,184,100,8],[76,188,8,36],[98,225,8,15]]) {
+  slab(x,z,w,d,0x97a7b7,-.19)
+  for(let i=4;i<Math.max(w,d)-3;i+=5)slab(x+(w>d?i:w/2),z+(w>d?d/2:i),w>d?2:.16,w>d?.16:2,W)
+ }
+ beam(80,220,102,229,.09,0x97a7b7,8,-.18)
+ // Match the yellow kerbs and charcoal paving visible in the walk-through.
+ for(const [x,z,w,d] of [[152,102,53,.14],[152,110,46,.14],[151.8,111,.15,79],[144,112,.15,71],[83.85,192,.15,25],[76,192,.15,25],[84,184,58,.15],[84,191.85,52,.15]])slab(x,z,w,d,Y)
+ for(const [x,z,w,d] of [[82,105,62,4.9],[77,115,4.4,69],[153,97.5,59,3.6],[119.5,97.5,23,7],[84.2,192,4.2,24]])slab(x,z,w,d,0xd6dfea,-.137)
+ for(let i=0;i<42;i++){
+  slab(84+1.4*i,106,.74,.22,0xc0cdd6);slab(84+1.4*i,108.8,1.12,.24,0xb8c6d1)
+  slab(80.2,116+i*1.6,.24,1,0xb8c6d1)
+ }
+ for(const [x,z] of [[125,105],[142,105],[125,98.7],[140.25,98.3],[155,96.5],[162,96.5],[87,119],[104,119],[74,180],[83,180]]){
+  cyl(x,z,.48,4.8,0x9daebf);cyl(x,z,.52,.21,navy);cyl(x,z,.485,.16,trim,2.55)
+ }
+ for(const [x,z,w,d] of [[91,101,24,2.1],[111,114,13,2.6],[164,95,18,1.8],[186,111,12,1.6],[72.6,127,2,45],[86.3,133,1.8,39]]){
+  box(x,z,w,d,.45,0xe5dac5);box(x+.1,z+.1,w-.2,d-.2,.27,0x6c9c6b,.45)
+ }
+ for(const [x,z] of [[143,111],[143,113],[143,115],[81.9,180],[76.5,180],[153.4,103],[153.4,110]]){
+  cyl(x,z,.19,.62,Y);cyl(x,z,.194,.14,navy,.36)
+ }
+ // A local canvas supplies wayfinding signs only. No video frames are bundled.
+ function sign(x,z,y,width,height,txt,bg,fg,turn=0){
+  const a=document.createElement('canvas');a.width=512;a.height=192
+  const ctx=a.getContext('2d');ctx.fillStyle=bg;ctx.fillRect(0,0,512,192)
+  ctx.fillStyle=fg;ctx.font='bold 107px Microsoft YaHei, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt,256,96,480)
+  const map=new THREE.CanvasTexture(a);map.colorSpace=THREE.SRGBColorSpace
+  const panel=new THREE.Mesh(new THREE.PlaneGeometry(width,height),new THREE.MeshBasicMaterial({map,side:THREE.DoubleSide}))
+  panel.position.set(x,y,z);panel.rotation.y=turn;ground.add(panel)
+ }
+ sign(119.7,97.42,2.35,1.8,.9,'4 号楼','#895736','#fff3cf')
+ sign(71.05,107.7,3.6,3.55,.7,'杭创营 OPC社区','#233daa','#fff',Math.PI/2)
+ sign(96,148.87,2.1,4.5,1.24,'CRAFT COLAB','#19513e','#ffff7d',Math.PI)
+ sign(142,105.5,2.9,1.3,.63,'出园 →','#fae040','#172753')
+ sign(96.5,220.43,1.9,2.45,.76,'园区总图','#243fab','#fff')
+ for(const [x,z] of [[162,96.5],[142,105],[155,96.5]])cyl(x,z,.5,1.2,blue,.75)
+ for(let i=0;i<6;i++){
+  const x=157.75+i*4.5
+  box(x,116,2.38,4.6,.78,[0x374354,W,0x748098][i%3])
+  box(x+.13,116.69,2.12,2.9,.6,0x597088,.78)
+  box(x+.16,117.35,2.06,1.68,.08,i%2?W:navy,1.38)
+ }
+ for(let i=0;i<8;i++){
+  slab(108+i*3.4,193,3.2,5,W);slab(108.15+i*3.4,193.15,2.9,4.7,0xcbd6dc)
+  if(i%3){box(108.6+i*3.4,193.5,2.1,4,.8,i%2?navy:W);box(108.75+i*3.4,194,1.8,2.4,.55,C,.8)}
+ }
+ for(let i=0;i<7;i++){slab(157+i*4.5,115,4,8,0xcbd6dc,-.12);slab(169+i*2.4,125,2.2,4,W)}
+ box(137,192,14,4,.25,trim);for(let i=0;i<7;i++)box(137+i*2,192,.22,4,1,W)
+ footprints.forEach((p,i)=>{
+  const s=new THREE.Shape(p.map(([x,z])=>new THREE.Vector2(x,-z)))
+  const height=i===14?.035:3.9;
+  add(new THREE.ExtrudeGeometry(s,{depth:height,bevelEnabled:false}).rotateX(-Math.PI/2),0,0,0,i===14?0xffeccc:0xe1e8ef)
+  if(i===14)return;
+  p.forEach(([x,z],j)=>{
+   const [u,v]=p[(j+1)%p.length];beam(x,z,u,v,.18,trim,.18,height)
+   if(Math.hypot(x-u,z-v)>5){
+    beam(x,z,u,v,2.85,i===2?0xbf9060:C,.13,.48)
+    const n=Math.ceil(Math.hypot(x-u,z-v)/3)
+    for(let m=0;m<n;m++)box(x+(u-x)*m/n-.1,z+(v-z)*m/n-.1,.2,.2,3.5,navy)
+   }
+  })
+ })
+ for(const [x,z,n,dx,dz] of [[28,102,7,5,0],[93,102,5,5,0],[91,116,2,10,0],[158,138,9,0,5],[142,134,6,0,6],[87,136,7,0,6],[94,182,7,6,0],[158,79,4,0,4],[113,224,9,5,0],[187,116,4,5,0],[75,128,6,0,8]]){
+  for(let i=0;i<n;i++){
+   const a=x+i*dx,b=z+i*dz;box(a-1.3,b-1.3,2.6,2.6,.32,G);cyl(a,b,.21,2.25,wood)
+   add(new THREE.IcosahedronGeometry(1.53,1),a,b,2.7,[0x579786,0x78ac89,0x428676][i%3])
+  }
+ }
+ // Security booths, vehicle barriers, pedestrian bypasses, site directory
+ for(const [x,z] of [[199,112],[88,225]]){box(x,z,4,3,2.6,C);box(x-.3,z-.3,4.6,3.6,.3,navy,2.6);box(x,z,4,3,1,W)}
+ for(const [x,z] of [[205,102],[92,226.8]]){
+  box(x,z,.65,.65,1.25,R);for(let i=0;i<10;i++)box(x+(x===92?i*.78:.21),z+(x===92?.21:i*.78),x===92?.78:.17,x===92?.17:.78,.18,i%2?W:R,1)
+ }
+ box(95,220,3,.36,2.7,navy);box(95.2,220.36,2.6,.06,2.2,W,.28)
+ for(let i=0;i<6;i++){cyl(205,111+i*.85,.14,.82,trim);box(164+i*3.7,94.6,3.5,1.4,.17,i%2?wood:blue,3)}
+ // Round plaza and elevator pair, directly below the 4F gallery
+ cyl(77.73,107.72,6.9,.09,0xc4d2da,-.14);cyl(77.73,107.72,6.55,.1,0xfbf8ef,-.13)
+ box(67.9,104.7,3,6,4.3,navy)
+ for(const z of [106.2,109.2]){
+  box(68.1,z-1.36,2.63,2.72,.15,0x92c8dc,4.3)
+  for(const t of [-1,0])box(70.9,z+t*.92,.1,.885,2.75,0xdce7ec)
+  box(70.9,z-.94,.12,1.88,.27,blue,2.84)
+ }
+ box(70.91,107.36,.18,.68,3.8,blue)
+ for(const x of [73,82])for(const z of [102.9,112.6])cyl(x,z,.41,4.1,trim)
+ for(const x of [120,125,131,137,140])box(x,94,.8,.8,4.1,0xae815c)
+ box(119.45,91.5,20.6,.3,3.5,C)
+ for(let i=0;i<11;i++)box(119.6+i*2,91.8,.1,.1,3.6,navy)
+ for(let i=0;i<2;i++){
+  box(121+i*1.1,91.86,1.05,.08,2.85,ice);box(121.88+i*.28,91.96,.075,.08,1,wood,1)
+ }
+ box(119.5,95.8,.38,1.6,3.6,blue)
+ for(let j=0;j<2;j++){
+  const z=99.55+j*2.18;
+  for(let i=0;i<38;i++){
+   const x=126.3+(j?37-i:i)*.42,y=Math.min(32,Math.max(0,i-3))*.15;
+   box(x,z,.421,1.7,.22,navy,y);box(x,z,.034,1.7,.025,i%6?trim:Y,y+.22)
+   for(const v of [z-.13,z+1.7]){
+    box(x,v,.421,.13,1.18,0x9bc3d5,y);box(x,v,.421,.13,.1,navy,y+1.18)
+   }
+  }
+ }
+ // Cutaway café, north door and side access
+ for(const [x,z,u,v] of [[89.6,125.6,94.7,125.6],[97.3,125.6,102.9,125.6],[89.6,125.6,89.6,149.4],[102.8,125.6,102.8,142],[102.6,144,102.6,149.4]]){
+  beam(x,z,u,v,2.95,ice,.12);beam(x,z,u,v,.12,navy,.16,2.95)
+  for(let i=0;i<=4;i++)box(x+(u-x)*i/4,z+(v-z)*i/4,.095,.095,3,trim)
+ }
+ box(89.85,149,12.8,.42,3.4,navy);box(94,148.9,4,.1,.68,0x5bd7a9,2)
+ for(const [x,z] of [[90.65,140.7],[90.65,144],[101.5,138.6],[101.5,141.15]]){
+  box(x-.5,z-1,1,2,.87,wood)
+  for(const v of [-.55,.55]){cyl(x+(x<95?1:-1),z+v,.3,.55,trim)}
+ }
+ for(let i=0;i<3;i++)box(99+i*.42,145.4,.24,.32,.42,navy,1.2)
+ for(let i=0;i<2;i++){
+  const sx=i?97.28:94.72
+  beam(sx,125.6,sx+(i?-.42:.42),126.76,2.38,ice,.08)
+  beam(sx,125.6,sx+(i?-.42:.42),126.76,.08,navy,.08,2.38)
+ }
+ box(99.05,146,1,2,1.1,wood);box(92,145,8,1.1,1.1,wood);box(91.9,144.9,8.2,1.3,.1,W,1.1)
+ for(let i=0;i<5;i++){
+  box(95.3,131+i*1.27,1.5,1.27,.85,wood)
+  for(let x of [94.4,97.2]){box(x,131.25+i*1.27,.52,.54,.46,Y);box(x,131.25+i*1.27,.52,.08,.84,Y)}
+  box(90.1,130+i*1.8,1.1,1.75,.49,0xc67e50);box(90.1,130+i*1.8,.24,1.75,1,wood)
+  box(101.7,129+i*1.74,.82,1.72,1.5,wood)
+ }
+ planting(91,127,.82);planting(99.6,142.7,.65)
+ const objects=root.children.slice(offset),solid=objects.filter(m=>m.geometry===cube&&!m.material.transparent)
+ const batch=new THREE.InstancedMesh(cube,new THREE.MeshLambertMaterial(),solid.length)
+ solid.forEach((m,i)=>{m.updateMatrix();batch.setMatrixAt(i,m.matrix);batch.setColorAt(i,m.material.color)})
+ ground.add(batch)
+ for(const m of objects){root.remove(m);if(m.geometry!==cube||m.material.transparent)ground.add(m)}
+}
+buildSite()
+
+const gFrom={value:'street'},gTo={value:'entry'},gLine=$('gLine')
+const stops={
+ street:['东门',209,99],south:['南门',98,222],
+ pair:['社区双直梯',71.6,107.72],coffee:['咖啡厅',96,127.3],four:['4 号楼入口',122,95.8],
+ moving:['手扶梯',125.6,100.5]
+}
+const siteStop=id=>Object.hasOwn(stops,id)?id:'pair'
+const sitePlaces=['pair','coffee','four','moving'].map((id,i)=>({id,title:stops[id][0],floor:1,
+ keywords:['电梯 直升梯 社区 蓝牌','CRAFT COLAB 咖啡馆 coffee 工坊','四号楼 大厅 门厅','扶梯 自动扶梯'][i]}))
+const topPlaces=['entry','checkin','show','dining','parcel','dorm']
+for(const id of new Set([...topPlaces,...places.map(p=>p[0])])){
+ if(id==='outerLift'||!nodes[id]||!names[id]||!shortest('outerLift',id).length)continue
+ sitePlaces.push({id,title:id==='entry'?'开发者社区':names[id],floor:4,keywords:id==='entry'?'社区主入口 四楼社区 工区 办公区 4F社区':aliases[id]||''})
+}
+const gPicker=$('gPicker'),gQuery=$('gQuery'),gResults=$('gResults')
+const normalizeSite=s=>s.normalize('NFKC').toLowerCase().replace(/\s+/g,'')
+function findSite(){
+ const raw=normalizeSite(gQuery.value).replace(/(\d)[—–−‐](?=[a-z])/g,'$1-')
+ const q=({共享厨房:'共享无烟厨房',东大门:'东门',南大门:'南门',洗手间:'卫生间',厕所:'卫生间'})[raw]||raw
+ gResults.replaceChildren()
+ const excluded=chooseField==='from'?'':chooseField?draftFrom:gFrom.value
+ const list=allPlaces.filter(p=>p.id!==excluded)
+ const rank=p=>normalizeSite(p.title)===q?0:p.id==='entry'&&['社区','4楼社区','四楼社区','4f社区'].includes(q)?1:normalizeSite(p.title).includes(q)?2:3
+ const matches=list.filter(p=>normalizeSite(p.title+' '+p.floor+'楼 '+p.floor+'F '+p.keywords+(p.id==='entry'?' 4楼社区':'')).includes(q))
+ const groups=q?[['搜索结果',matches.sort((a,b)=>rank(a)-rank(b))]]:
+ [['常去地点',list.filter(p=>topPlaces.includes(p.id))],['1F · 园区',list.filter(p=>p.floor===1)],
+ ...[6,3,4].map(f=>[f+'F · 住宿区',list.filter(p=>p.floor===f&&(/^[0-9]/.test(p.id)||p.id===liftId(f)))]),
+ ['4F · 其他地点',list.filter(p=>p.floor===4&&!topPlaces.includes(p.id)&&!/^\d/.test(p.id)&&p.id!=='dormLift')]]
+ if(!q&&chooseField==='from')groups.unshift(groups.splice(1,1)[0])
+ for(const [header,items] of groups){
+  if(!q&&!items.length)continue
+  const title=document.createElement('h3')
+  title.textContent=items.length?header:excluded&&normalizeSite(labelFor(excluded))===q?'这里已经是出发地，请选择其他目的地。':/^[0-9]/.test(q)?'未找到门牌，请核对楼层和房号。':'没有找到，试试更短的地名或门牌号。'
+  gResults.append(title)
+  for(const {id,title,floor} of items){
+   const b=document.createElement('button'),tag=document.createElement('small')
+   tag.textContent=floor+'F';b.dataset.place=id;b.append(tag,title)
+   b.setAttribute('aria-pressed',String((chooseField==='from'?draftFrom:chooseField?draftTo:gTo.value)===id))
+   b.onclick=()=>selectTripPlace(id)
+   gResults.append(b)
+  }
+ }
+ gResults.scrollTop=0
+}
+$('gChoose').onclick=()=>{chooseField='';gPicker.classList.remove('planning');gPicker.querySelector('strong').textContent='你要去哪里？';gQuery.placeholder='搜地点或门牌号，如 8621';gQuery.value='';findSite();gPicker.showModal();if(!compact())gQuery.focus()}
+$('gDismiss').onclick=()=>gPicker.close()
+gPicker.onclick=e=>{const r=gPicker.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)gPicker.close()}
+gQuery.oninput=findSite
+gQuery.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();gResults.querySelector('button')?.click()}}
+for(const b of $('gGates').querySelectorAll('button'))b.onclick=()=>b.dataset.gate?pickSite(b.dataset.gate):chooseTrip('from',gFrom.value,gTo.value,true)
+$('vBrowse').onclick=()=>configure('all')
+function chooseSpot(id){
+ if(id===siteStop(gTo.value))pickSite(undefined,undefined,'end')
+ else pickSite(gFrom.value,id)
+}
+let gRoute=[],gFocus=''
+const siteKey=(a,b,c)=>a==='street'&&b==='entry'&&!c?'':[a,b,c].join('/')
+const pickSite=(a=gFrom.value||'street',b=gTo.value||'entry',c='')=>configure(1,siteKey(a,b,c))
+
+$('gEnd').onclick=()=>pickSite(undefined,undefined,gFocus==='end'?'':'end')
+$('gStart').onclick=()=>pickSite(undefined,undefined,gFocus==='start'?'':'start')
+$('gFull').onclick=()=>pickSite(undefined,undefined,gFocus==='site'||gFocus.startsWith('near:')?'':'site')
+$('gContinue').onclick=()=>{
+ if(gTo.value==='entry'||gTo.value==='pair'){guardAdvance();return goTrip(gFrom.value,'entry',1)}
+ const station=gTo.value==='moving'?'escalator':'outerLift',dest=Object.hasOwn(stops,gTo.value)?'entry':gTo.value
+ guide('all');start=station;$('origin').value=start;end='';selectPlace(dest);resize();saveHere();syncBack()
+}
+function sitePath(a,b){
+ const dest=stops[b].slice(1),branch={pair:79,coffee:96,four:122,moving:123.7}[b]
+ const route=[stops[a].slice(1)]
+ if(a==='street')route.push([155,99],[153,100],[143.3,100])
+ else route.push([85.2,216],[85.2,178],[79,175],[79,107.72])
+ if(a==='street')route.push([143.3,107.72])
+ if(b!=='pair'||a==='street')route.push([branch,107.72])
+
+ if(b==='moving')route.push([123.7,100.5])
+ return [...route,dest]
+}
+function showSite(){
+ const [a='street',goal='entry',c='']=part?part.split('/'):[],b=siteStop(goal)
+ gFrom.value=a;gTo.value=goal;gFocus=c;gRoute=sitePath(a,b)
+ const place=sitePlaces.find(p=>p.id===goal)
+ for(const btn of $('gGates').querySelectorAll('button'))btn.setAttribute('aria-pressed',String(a===btn.dataset.gate))
+ $('gName').textContent=place.title
+ $('gLevel').textContent=place.floor+'F'
+ $('gChoose').setAttribute('aria-label','更换目的地，当前为'+place.floor+'楼'+place.title)
+ const east=a==='street'
+ const hints=east?{
+  pair:'沿商铺过路口，经过右侧扶梯，直走到圆形广场的蓝牌旁。',
+  coffee:'沿商铺过路口，经过右侧扶梯后左转，找 7 号楼的 CRAFT COLAB 玻璃门。',
+  four:'沿商铺过路口，经过交叉扶梯后右转，找铜色方柱旁的门厅。',
+  moving:'沿商铺过路口，靠右侧走到交叉扶梯另一端。请确认运行方向和停靠层。'
+ }:{
+  pair:'从总图牌旁进园，经过左侧展厅，走到圆形广场后左转找蓝牌。',
+  coffee:'经过左侧展厅，在圆形广场右转，再右转到 7 号楼的 CRAFT COLAB 玻璃门。',
+  four:'经过左侧展厅，在圆形广场右转，扶梯前左转找铜色方柱。',
+  moving:'经过左侧展厅，在圆形广场右转，靠左找交叉扶梯。请确认运行方向和停靠层。'
+ }
+ $('aTitle').textContent=goal==='entry'?'坐社区双直梯到 4 楼':c==='site'?'园区全图':c==='start'?stops[a][0]+'近景':c==='end'?stops[b][0]:c?'路线近景':stops[a][0]+' → '+stops[b][0]
+ $('aDesc').textContent=hints[b]+(goal==='entry'?'乘这里的直梯到 4 楼。':place.floor===4?'乘直梯到 4 楼。':'')
+ $('gEnd').textContent=c==='end'?'回全程':b==='pair'?'看电梯口':'看终点'
+ $('gStart').textContent=c==='start'?'回全程':'看'+stops[a][0]
+ $('gFull').textContent=c==='site'||c.startsWith('near:')?'回全程':'全园区'
+ $('gContinue').hidden=!['pair','moving'].includes(b)
+ $('gContinue').textContent=goal==='entry'?'已到 4 楼，继续去社区 →':'到 4 楼后，去'+(place.floor===4?place.title:'社区主入口')+' ↗'
+}
+function tapRoute(x,y){
+ const points=gRoute.map(([a,b])=>project(gx(a),gz(b),1,.4))
+ let nearest=15,focus
+ for(let i=1;i<points.length;i++){
+  const [a,b]=points[i-1],dx=points[i][0]-a,dy=points[i][1]-b
+  const t=Math.max(0,Math.min(1,((x-a)*dx+(y-b)*dy)/(dx*dx+dy*dy||1)))
+  const dist=Math.hypot(x-a-t*dx,y-b-t*dy)
+  if(dist>=nearest)continue
+  nearest=dist
+  focus=gRoute[i].map((v,j)=>((1-t)*gRoute[i-1][j]+t*v).toFixed(2))
+ }
+ if(!focus)return false
+ pickSite(undefined,undefined,'near:'+focus.join(':'));return true
+}
+function siteFrame(){
+ if(gFocus.startsWith('near:')){
+  const [,x,z]=gFocus.split(':').map(Number)
+  return [[gx(x),gz(z),(compact()?42:65)*kx,39*kz,1]]
+ }
+ if(gFocus==='site')return [[gx(112),gz(137),418,398,1]]
+ if(gFocus){
+  const [x,z]=gFocus==='start'?gRoute[0]:gRoute.at(-1),cafe=gTo.value==='coffee'&&gFocus==='end'
+  const lift=siteStop(gTo.value)==='pair'&&gFocus==='end',es=gTo.value==='moving'&&gFocus==='end'
+  const adjust=gFocus==='start'?(gFrom.value==='street'?-9:-3):es?7:lift?3:0
+  return [[gx(x+adjust),gz(z+(cafe?9:gFocus==='start'&&gFrom.value==='street'?5:0)),(compact()?(lift?21:cafe?23:33):(lift?30:cafe?42:49))*kx,(cafe?36:lift?20:29)*kz,1]]
+ }
+ return gRoute.map(([x,z])=>[gx(x),gz(z),24*kx,30*kz,1])
+}
+function siteLabels(pin,boxes){
+ const a=gFrom.value,b=siteStop(gTo.value)
+ const line=gRoute.map(([x,z])=>project(gx(x),gz(z),1,.4))
+ const pts=line.map(p=>p.join(',')).join(' ')
+ let svg=[['white',10],['#2541e9',6]].map(([c,d])=>'<polyline points="'+pts+'" fill="none" stroke="'+c+'" stroke-width="'+d+'" stroke-linecap="round" stroke-linejoin="round"/>').join('')
+ for(let i=1;i<line.length;i++){
+  const [x,y]=line[i-1],dx=line[i][0]-x,dy=line[i][1]-y,L=Math.hypot(dx,dy)
+  for(let d=23;d<L-10;d+=45)svg+='<path transform="translate('+(x+dx*d/L)+' '+(y+dy*d/L)+') rotate('+Math.atan2(dy,dx)*180/Math.PI+')" d="M-3 -2.4L1 0L-3 2.4" fill="none" stroke="white" stroke-width="1.75"/>'
+ }
+ for(const i of [0,line.length-1])svg+='<circle cx="'+line[i][0]+'" cy="'+line[i][1]+'" r="7" fill="'+(i?'#fc562e':'#2541e9')+'" stroke="white" stroke-width="2.5"/>'
+ gLine.innerHTML=svg
+ if(!orbit.hidden||!atlasTags)return
+ // Reserve the route itself before placing any selectable labels.
+ for(let i=1;i<line.length;i++){
+  const [x,y]=line[i-1],dx=line[i][0]-x,dy=line[i][1]-y
+  const n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/12))
+  for(let j=0;j<=n;j++){
+   const u=x+j*dx/n,v=y+j*dy/n
+   if(u>=-12&&u<=w+12&&v>=-12&&v<=h+12)boxes.push([u-7,v-7,u+7,v+7])
+  }
+ }
+ for(const key of [b,a,'moving','coffee','pair','four','south','street'].filter((k,i,all)=>all.indexOf(k)===i)){
+  const [name,x,z]=stops[key],gate=['street','south'].includes(key),main=key===a||key===b
+  if(!main&&compact()&&!gFocus&&!['coffee','moving','pair'].includes(key))continue
+  const shift=main?(key===a?(a==='street'?-33:33):b==='coffee'?33:-33):key==='coffee'?25:key==='moving'?-37:-21
+  pin(gx(x),gz(z),1,name,()=>gate?pickSite(key,gTo.value,key===a?'start':''):chooseSpot(key),main?'big':'',key===b?'#b73b12':'#243fd1',.4,shift)
+ }
+ for(const [x,z,name] of [[112,77,'4 号楼'],[116,151,'7 号楼'],[174,71,'3 号楼'],[175,156,'8 号楼'],[120,207,'9 号楼'],[42,72,'5 号楼'],[46,150,'6 号楼'],[65,166,'人才集团展厅'],[201,115,'岗亭'],[174,91,'沿街商铺'],[96,143,'CRAFT COLAB'],[92,225,'岗亭'],[96,220,'总图牌']]){
+  if(compact()&&!gFocus&&name.endsWith('号楼')||unitA<1.6&&name.length>5||a==='south'&&name==='总图牌'&&gFocus!=='start')continue
+  pin(gx(x),gz(z),1,name,()=>scale(2,...project(gx(x),gz(z),1)),'num')
+ }
+}
+
+// All paths use the same horizontal coordinates as the floor meshes.
+const travelNodes=new Map(),edges=new Map()
+function point(id,f,pos){
+ travelNodes.set(id,{id,f,pos});edges.set(id,new Map())
+}
+function join(a,b,cost){
+ const [x,y]=travelNodes.get(a).pos,[u,v]=travelNodes.get(b).pos
+ const d=cost??Math.hypot(x-u,y-v)
+ edges.get(a).set(b,d);edges.get(b).set(a,d)
+}
+for(const [id,pos] of Object.entries(nodes))point(id,4,pos)
+for(const [id,adj] of Object.entries(campusEdges))for(const key of Object.keys(adj))join(id,key)
+// The pedestrian spine branches at the plaza, café, lobby and escalators.
+const streetPoints=new Map()
+for(const a of ['street','south'])for(const b of ['pair','coffee','moving','four']){
+ const line=sitePath(a,b);let last
+ line.forEach(([x,z],i)=>{
+  const key=x+','+z,id=streetPoints.get(key)||(i===0?a:i===line.length-1?b:'p:'+key)
+  if(!streetPoints.has(key)){streetPoints.set(key,id);point(id,1,[gx(x),gz(z)])}
+  if(last)join(last,id)
+  last=id
+ })
+}
+join('pair','outerLift',60)
+const liftId=f=>f===4?'dormLift':'lift-'+f
+for(const f of [3,4,6]){
+ // Connect each doorway to its corridor, never to the room centroid.
+ const tracks=[[],[]]
+ if(f===4){
+  for(const [i,ids] of [['bend8','west8','wc8Turn','westLift8','stair8Turn','westKitchen'],['east8','eastLift8','eastKitchen']].entries())tracks[i].push(...ids)
+ }else{
+  point(liftId(f),f,dormSite(144.5,235.1))
+  for(const z of [f===6?190.75:195.7,235.1,f===6?274.2:269.5]){
+   const pair=tracks.map((t,i)=>{
+    const id='hall:'+f+':'+i+':'+z
+    point(id,f,dormSite(i?152.5:136.5,z));t.push(id);return id
+   })
+   if(z===235.1)pair.forEach(id=>join(id,liftId(f)))
+   else join(...pair)
+  }
+ }
+ for(const o of apartmentDoors.filter(r=>r.f===f)){
+  const side=Number(o.x>144.5),axisX=side?152.5:136.5
+  const wallX=o.x<134?134.6:o.x>155?154.4:side?150.6:138.4
+  const id='door:'+o.n
+  point(id,f,dormSite(axisX,o.z));point(o.n,f,dormSite(wallX,o.z))
+  join(o.n,id);tracks[side].push(id)
+ }
+ for(const t of tracks){
+  t.sort((a,b)=>travelNodes.get(a).pos[1]-travelNodes.get(b).pos[1])
+  for(let i=1;i<t.length;i++)join(t[i-1],t[i])
+ }
+}
+for(const [a,b] of [[3,4],[3,6],[4,6]])join(liftId(a),liftId(b),40+Math.abs(a-b)*6)
+const allPlaces=[
+ ...['street','south'].map(id=>({id,title:stops[id][0],floor:1,keywords:'园区入口 '+(id==='street'?'沿街商铺':'总图牌')})),
+ ...sitePlaces,
+ {id:'outerLift',floor:4,title:'圆形回廊双直梯',keywords:'社区电梯'},
+ ...[3,6].map(f=>({id:liftId(f),floor:f,title:'住宿区电梯厅',keywords:'直梯 宿舍 8号楼'})),
+ ...apartmentDoors.map(o=>({id:o.n,title:o.n,floor:o.f,keywords:'宿舍 房间 8号楼 '+o.n.replace('-','')}))
+]
+const byId=new Map(allPlaces.map(p=>[p.id,p]))
+const labelFor=id=>byId.get(id)?.title||names[id]||id
+function planTrip(a,b){
+ const queue=new Set([a]),cost=new Map([[a,0]]),prev=new Map()
+ while(queue.size){
+  let k;for(const id of queue)if(k==null||cost.get(id)<cost.get(k))k=id
+  if(k===b)break
+  queue.delete(k)
+  for(const [v,d] of edges.get(k)){
+   const n=cost.get(k)+d
+   if(n<(cost.get(v)??Infinity)){prev.set(v,k);cost.set(v,n);queue.add(v)}
+  }
+ }
+ if(!prev.has(b))return []
+ const path=[b]
+ while(path[0]!==a)path.unshift(prev.get(path[0]))
+ const legs=[]
+ for(const id of path){
+  const node=travelNodes.get(id)
+  if(node.f!==legs.at(-1)?.f)legs.push({f:node.f,points:[]})
+  legs.at(-1).points.push(node)
+ }
+ return legs
+}
+let advanceTimer
+function guardAdvance(){
+ const btn=$('cNext')
+ clearTimeout(advanceTimer);btn.disabled=true
+ advanceTimer=setTimeout(()=>btn.disabled=false,450)
+}
+let trip=null,chooseField='',draftFrom='street',draftTo='entry'
+const crossPart=(a,b,index)=>['trip',a,b,index].join('|')
+function goTrip(a,b,index=0){
+ if(a===b)return
+ const legs=planTrip(a,b)
+ if(!legs.length)return
+ const floor=index==='all'?'all':legs[index].f
+ configure(floor,crossPart(a,b,index))
+}
+function setTrip(){
+ const [,a,b,n]=part.split('|'),legs=planTrip(a,b)
+ trip={a,b,legs,index:n==='all'?'all':+n}
+ showTrip()
+}
+function tripSwitch(index){goTrip(trip.a,trip.b,index)}
+function tripName(id){const p=byId.get(id);return p.floor+'F · '+p.title}
+function showTrip(){
+ const {a,b,legs,index}=trip,overview=index==='all',leg=legs[index],next=legs[index+1]
+ const active=overview?legs:[leg],seen=f=>active.some(l=>l.f===f)
+ root.visible=batchRoot.visible=seen(4);ground.visible=seen(1)
+ for(const f of [3,6])towers[f].visible=seen(f)
+ axis.visible=links.visible=false
+ $('aTitle').textContent=overview?'跨层全程':leg.f+'F · '+({1:'园区',3:'住宿区',4:'社区与住宿区',6:'住宿区'})[leg.f]
+ $('cFrom').textContent=tripName(a);$('cTo').textContent=tripName(b)
+ const rail=$('cFloors');rail.replaceChildren()
+ for(const i of ['all',...legs.keys()]){
+  if(i==='all'&&legs.length===1)continue
+  const btn=document.createElement('button')
+  btn.textContent=i==='all'?'3D 全程':legs[i].f+'F'
+  btn.dataset.leg=i;btn.setAttribute('aria-pressed',String(i===index))
+  btn.onclick=()=>tripSwitch(i);rail.append(btn)
+ }
+ const summary=legs.slice(0,-1).map((l,i)=>liftName(l.points.at(-1).id)+'到 '+legs[i+1].f+' 楼').join('，再乘')
+ const dst=leg?.points.at(-1).id
+ const ids=leg?.points.map(o=>o.id)||[]
+ const towardLift=dst==='pair'||dst==='outerLift'
+ const approach=ids.includes('dorm')?(ids[0]==='outerLift'?'沿连廊经过食堂指示牌，穿过住宿区黑门，':towardLift?'从住宿区黑门出来，沿连廊走到圆形回廊，':'经住宿区黑门，'):!towardLift?'':ids[0]==='street'?'沿商铺直走，经过右侧扶梯，到圆形广场蓝牌旁，':ids[0]==='south'?'经过左侧展厅，在圆形广场左转，':''
+ const isRoom=apartmentDoors.find(o=>o.n===b)
+ const hall=leg&&isRoom&&ids.includes(liftId(leg.f))?(isRoom.x>144.5?'从电梯厅往图右侧走廊走，':'从电梯厅往图左侧走廊走，'):''
+ const hint=overview?'乘'+summary+'。橙色虚线表示换层。':next?approach+'乘'+liftName(dst)+'到 '+next.f+' 楼。':
+  ids.length===1?'已到 '+leg.f+' 楼，出电梯即到'+labelFor(b)+'。':ids[0]==='pair'&&b==='street'?'从蓝牌旁沿园区道路走，经过左侧扶梯，沿商铺走到东门。':
+  ids[0]==='pair'&&b==='south'?'从蓝牌旁出发，在圆形广场右转，经过右手边的展厅，走到总图牌旁的南门。':
+  isRoom?hall+'沿蓝线到 '+labelFor(b)+' 门前，请核对门牌。':b==='checkin'?(ids[0]==='outerLift'?'沿圆形回廊接上连廊，找左侧蓝色门框。':'')+(ids.includes('entry')?'进社区玻璃门，找左手边红柜上的入住登记牌。':'沿蓝线到主入口内侧，找红柜上的入住登记牌。'):approach+'沿蓝线前往'+labelFor(b)+'。'
+ const arrival=!overview&&ids[0]==='outerLift'&&b==='entry'&&legs[0].f===1
+ pane.classList.toggle('communityArrival',arrival)
+ $('cExit').textContent=arrival&&legs[0].f===1?'返回一楼':'退出路线'
+ if(arrival){
+  $('aTitle').textContent='4 楼 · 找社区蓝色门框'
+  const overviewButton=rail.querySelector('[data-leg="all"]')
+  rail.replaceChildren()
+  for(const [name,node] of [['看直梯出口',leg.points[0]],['整条路线',null],['看社区入口',leg.points.at(-1)]]){
+   const btn=document.createElement('button')
+   btn.textContent=name
+   btn.onclick=()=>{
+    if(!node)return home()
+    const [x,y]=project(...node.pos,node.f,.6)
+    const k=Math.max(1,Math.min(4,22/zoomA))
+    ox=(ox+w/2+centerOffset-x)*k;oy=(oy+h/2-y)*k;zoomA*=k;paint()
+   }
+   rail.append(btn)
+  }
+  if(overviewButton){overviewButton.textContent='3D 全程';rail.prepend(overviewButton)}
+ }
+ $('aDesc').textContent=arrival?'出电梯后向左走，沿圆形回廊向右绕，再沿连廊直走。左手边的蓝色门框就是社区入口。':hint
+ const action=$('cNext')
+ const endRoom=apartmentDoors.find(r=>r.n===b)
+ const finish=()=>{
+  if(endRoom)return configure(endRoom.f,'',endRoom)
+
+  if(b==='entry'||b==='checkin')return configure(4,'office')
+  if(b===liftId(leg.f))return configure(leg.f,'lift')
+  chooseTrip('to',b,'')
+ }
+ action.textContent=overview?'从 '+legs[0].f+' 楼出发':next?'我已到达 '+next.f+' 楼 →':b==='entry'?'已到入口，看社区':endRoom?'查看房间位置':b==='checkin'?'查看社区地图':b===liftId(leg.f)?'查看电梯厅':'从这里再出发'
+ action.onclick=()=>{if(overview||next)guardAdvance();overview?tripSwitch(0):next?tripSwitch(index+1):finish()}
+ pane.querySelectorAll('[data-fl]').forEach(btn=>btn.disabled=btn.dataset.fl!=='all'&&!legs.some(l=>String(l.f)===btn.dataset.fl))
+}
+function exitTrip(){
+ const {a,legs}=trip
+ if(pane.classList.contains('communityArrival'))return ['south','street'].includes(a)?pickSite(a,'entry'):tripSwitch(0)
+ const o=apartmentDoors.find(r=>r.n===a)
+ if(legs[0].f===1){if(['south','street'].includes(a))pickSite(a,'entry');else configure('all')}
+ else configure(legs[0].f,'',o||null)
+}
+const liftName=id=>['pair','outerLift'].includes(id)?'社区双直梯':'8 号楼直梯'
+function tripFrame(){
+ const active=trip.index==='all'?trip.legs:[trip.legs[trip.index]]
+ return active.flatMap(l=>l.points.map(({pos:[x,z],f})=>[x,z,f===1?40:20,f===1?42:24,f]))
+}
+function tripLabels(pin,boxes){
+ const {a,b,index,legs}=trip,overview=index==='all'
+ const active=overview?legs:[legs[index]]
+ const screen=n=>project(...n.pos,n.f,.6)
+ let svg=''
+ function drawLine(points,connector){
+  const pts=points.map(screen)
+  for(const [color,width] of [['white',connector?7:10],[connector?'#d45716':'#253fea',connector?4:6]]){
+   svg+='<polyline fill="none" stroke="'+color+'" stroke-width="'+width+'" points="'+pts.join(' ')+'" stroke-linecap="round" stroke-linejoin="round" '+(connector?'stroke-dasharray="5 7"':'')+'/>'
+  }
+  let advance=23
+  for(let i=1;i<pts.length;i++){
+   const [x,y]=pts[i-1],dx=pts[i][0]-x,dy=pts[i][1]-y,L=Math.hypot(dx,dy)
+   if(!L)continue
+   for(let d=0;d<=L;d+=10){
+    const u=x+dx*d/L,v=y+dy*d/L
+    if(u>-8&&u<w+8&&v>-8&&v<h+8)boxes.push([u-6,v-6,u+6,v+6])
+   }
+   if(!connector){
+    while(advance<L){
+     svg+='<path transform="translate('+(x+dx*advance/L)+' '+(y+dy*advance/L)+') rotate('+Math.atan2(dy,dx)*180/Math.PI+')" d="M-3 -2.4L1 0L-3 2.4" fill="none" stroke="white" stroke-width="1.7"/>'
+     advance+=43
+    }
+    advance-=L
+   }
+  }
+ }
+ if(overview)legs.slice(1).forEach((l,i)=>drawLine([legs[i].points.at(-1),l.points[0]],true))
+ active.forEach(l=>drawLine(l.points,false))
+ for(const l of active){
+  const ends=l.points.length===1?[l.points[0]]:[l.points[0],l.points.at(-1)]
+  for(const n of ends){
+   const [x,y]=screen(n),first=n.id===l.points[0].id&&n.id!==b,color=first?'#243ed4':'#bd4216'
+   svg+='<circle cx="'+x+'" cy="'+y+'" r="7" fill="'+color+'" stroke="white" stroke-width="2.5"/>'
+   if(!orbit.hidden||!atlasTags)continue
+   const outer=n.id===a||n.id===b
+   const name=pane.classList.contains('communityArrival')?(first?'直梯出口':'社区入口'):outer?labelFor(n.id):liftName(n.id)
+   if(overview&&!outer&&first)continue
+   pin(...n.pos,n.f,(overview&&outer?n.f+'F · ':'')+name,()=>overview?tripSwitch(legs.indexOf(l)):magnify(x,y),'big',color,.6,first?34:-34)
+  }
+ }
+ if(!overview&&atlasTags&&orbit.hidden){
+  const marks={dorm:'住宿区黑门',foodSign:'食堂指示牌',entry:'社区主入口',parcelTurn:'快递站',arches:'木色拱门'}
+  for(const n of active[0].points.slice(1,-1))if(marks[n.id]){
+   const [x,y]=screen(n)
+   pin(...n.pos,n.f,marks[n.id],()=>magnify(x,y),'num',palette[n.f],.6,-23)
+  }
+ }
+ gLine.innerHTML=svg
+}
+function magnify(x,y){
+ const k=Math.min(2.3,22/zoomA)
+ ox=(ox+w/2+centerOffset-x)*k;oy=(oy+h/2-y)*k;zoomA*=k;paint()
+}
+function tripTap(x,y){
+ const active=trip.index==='all'?trip.legs:[trip.legs[trip.index]]
+ let nearest=24,choice
+ for(const leg of active){
+  const line=leg.points.map(n=>project(...n.pos,n.f,.6))
+  line.forEach(([u,v],i)=>{
+   const [a,b]=line[i-1]||[u,v],dx=u-a,dy=v-b
+   const t=Math.min(1,Math.max(0,((x-a)*dx+(y-b)*dy)/(dx*dx+dy*dy||1)))
+   const d=Math.hypot(a+dx*t-x,b+dy*t-y)
+   if(d<nearest){nearest=d;choice=leg}
+  })
+ }
+ if(choice&&trip.index==='all')tripSwitch(trip.legs.indexOf(choice))
+ else if(choice)magnify(x,y)
+}
+
+let onlyStart=false
+function chooseTrip(field,from,to,quick=false){
+ onlyStart=quick
+ draftFrom=from;draftTo=to;chooseField=field
+ gQuery.value=''
+ $('gPicker').classList.add('planning')
+ $('gPicker').querySelector('strong').textContent='跨层导航'
+ $('pickFrom').textContent=from?'从　'+tripName(from):'请选择出发地'
+ $('pickTo').textContent=to?'到　'+tripName(to):'到　选择目的地'
+ $('pickFrom').setAttribute('aria-pressed',String(field==='from'))
+ $('pickTo').setAttribute('aria-pressed',String(field==='to'))
+ $('planGo').disabled=!from||!to||from===to
+ $('planGo').textContent=!from?'请选择出发地':from===to?'起点和终点相同':to?'查看路线':'请选择目的地'
+ gQuery.placeholder=field==='from'?'搜索起点或门牌号':'搜索目的地或门牌号'
+ findSite()
+ if(!gPicker.open)gPicker.showModal()
+ if(!compact())gQuery.focus()
+}
+function selectTripPlace(id){
+ if(chooseField==='from'){
+  if(onlyStart&&draftTo&&draftTo!==id){gPicker.close();if(['street','south'].includes(id)&&draftTo==='entry')pickSite(id,'entry');else goTrip(id,draftTo)}
+  else chooseTrip('to',id,'')
+  return
+ }
+ const from=chooseField?draftFrom:gFrom.value
+ if(!from)return chooseTrip('from','',id,true)
+ if(id===from)return
+ gPicker.close()
+ if(!chooseField&&(id==='entry'||sitePlaces.some(p=>p.id===id&&p.floor===1)))pickSite(from,id)
+ else goTrip(from,id)
+}
+$('pickFrom').onclick=()=>chooseTrip('from',draftFrom,draftTo)
+$('pickTo').onclick=()=>chooseTrip('to',draftFrom,draftTo)
+$('planGo').onclick=()=>{gPicker.close();goTrip(draftFrom,draftTo)}
+$('cFrom').onclick=()=>chooseTrip('from',trip.a,trip.b)
+$('cTo').onclick=()=>{
+ const leg=trip.legs[trip.index]
+ const from=leg&&trip.index>0?leg.points[0].id:trip.a
+ chooseTrip('to',from,from===trip.b?'':trip.b)
+}
+$('cSwap').onclick=()=>goTrip(trip.b,trip.a)
+$('cExit').onclick=exitTrip
+$('cPlan').onclick=()=>{
+ if(trip)return chooseTrip('to',trip.a,trip.b)
+ const from=room?.n||(mode==='4'&&byId.has(part)?part:null)||(mode==='all'&&scanOrigin&&byId.has(start)&&byId.get(start).floor===4?start:mode==='6'||mode==='3'?liftId(+mode):mode==='4'?(part==='dorm'||part==='lift'?'dormLift':'entry'):gFrom.value)
+ chooseTrip('to',from,mode==='1'?gTo.value:'')
+}
+$('goRoom').onclick=()=>chooseTrip('from',scanOrigin&&byId.has(scanOrigin)?scanOrigin:gFrom.value,room.n,true)
+$('leaveRoom').onclick=()=>chooseTrip('to',room.n,'')
+
  const key='floor-map-'+Date.now(),trail=[];
  let cursor=-1,restoring=false,nativeHistory=true,waiting=false;
  const backButton=$('aBack'),guideBack=$('guideBack');
@@ -3749,11 +4535,12 @@ if(scanOrigin){
  function syncBack(){
   const prev=trail[cursor-1],atRoot=mode==='all'&&!part;
   const changed=zoomA!==1||Math.abs(ox)+Math.abs(oy)>2;
-  backButton.hidden=!prev&&atRoot&&!changed;
+  backButton.hidden=!prev&&(atRoot||mode==='1'&&!trip&&!gFocus)&&!changed;
   const name=prev?.title||(!atRoot?'3D 全图':'全图视角');
   if($('aPrevious').textContent!==name)$('aPrevious').textContent=name;
   backButton.setAttribute('aria-label','返回'+name);
   guideBack.hidden=!prev;
+  $('returnSite').hidden=!(prev?.atlas&&prev.mode==='1'&&!window.atlasActive);
   guideBack.title='返回'+name;
   const backLabel=prev?.atlas?'‹ 返回地图':'‹ 返回';
   if(guideBack.textContent!==backLabel)guideBack.textContent=backLabel;
@@ -3771,7 +4558,7 @@ if(scanOrigin){
  function restore(i){
   if(i<0||!trail[i])return
   waiting=false;stopMove();saveHere();cursor=i;restoring=true;
-  const s=trail[i];picker.close();setOrbit(false);input.blur();touch.clear();pts.clear();gesture=null;
+  const s=trail[i];picker.close();gPicker.close();setOrbit(false);input.blur();touch.clear();pts.clear();gesture=null;
   try{
    if(s.atlas){
     reopen(s)
@@ -3809,11 +4596,11 @@ if(scanOrigin){
   after(token){if(token)commit()},
   back(){if(!recording()||cursor<=0)return false;back();return true}
  };
- backButton.onclick=guideBack.onclick=back
+ backButton.onclick=guideBack.onclick=$('returnSite').onclick=back
  const picker=$('spacePicker'),orbit=$('aOrbit'),yawInput=$('aYaw'),pitchInput=$('aPitch');
  const rad=Math.PI/180;
  const pickerItems=[
-  ['all','','3D 全图'],['all','stack','宿舍分层对照'],
+  ['all','','3D 全图'],['1','','1F 园区入口'],['all','stack','宿舍分层对照'],
   ['4','','4F 全层'],['4','office','社区工区'],['4','bridge','公共连廊'],['4','gate','手扶梯'],
   ['4','round4','圆形回廊'],['4','parcel4','快递休息区'],['4','passage','食堂通道'],['4','food','9 号楼食堂'],
   ['4','dorm','4F 住宿区'],['4','kitchen','共享厨房'],
@@ -3871,7 +4658,7 @@ if(scanOrigin){
 
 
  function configure(next,detail='',picked=null){
-  const keepAngle=!restoring&&mode!=='all'&&mode===String(next)&&
+  const keepAngle=!trip&&!detail.startsWith('trip|')&&!restoring&&mode!=='all'&&mode===String(next)&&
    (mode!=='4'||isolatedSpace&&isolatedSpace===(picked?'dorm':parentSpace(detail)));
   const same=String(next)===mode&&detail===part&&picked===room;
   const track=!restoring&&cursor>=0&&!same;
@@ -3884,7 +4671,18 @@ if(scanOrigin){
   isolateSpace(mode==='4'&&room?'dorm':part);
   setEscDetail(part==='gate')
   renderer.shadowMap.enabled=mode!=='all';renderer.shadowMap.needsUpdate=true;
-  let [title,desc,ids]=data[mode];
+  ground.visible=mode==='1'||mode==='all'&&!part;ground.position.y=mode==='all'?floorY[1]:0
+  links.visible=mode==='all'&&!part
+  if(ground.visible)renderer.shadowMap.enabled=false
+  let [title,desc,ids]=data[mode]||['','',[]];
+  trip=null
+  pane.classList.remove('communityArrival')
+  pane.classList.toggle('navigating',part.startsWith('trip|'))
+  $('cRoom').hidden=!room
+  for(const tab of tabs)tab.disabled=false
+  if(part.startsWith('trip|')){setTrip();ids=[]}
+  else if(mode==='1')showSite()
+  else {
   if(part==='stack'){title='8 号楼 · 分层对照';desc='三个梯厅上下对齐。展开间距为示意，未建五楼。';ids=['all','6','4','3']}
   if(part==='gate'){title='4F · 手扶梯';desc='靠连廊到达四楼，靠挑空从四楼出发。左侧上行，右侧下行。';ids=['all','bridge','office','dorm']}
   if(mode==='4'&&part==='dorm')ids=['head','lift','kitchen','bridge']
@@ -3918,6 +4716,7 @@ if(scanOrigin){
    ids=mode==='4'?['dorm','lift','head','kitchen']:['head','lift','tail','stack']
   }
   $('aTitle').textContent=title;$('aDesc').textContent=desc;
+  }
   $('aStatus').textContent='';input.value=room?.n||'';
   $('aChips').replaceChildren()
   for(const id of ids){
@@ -3926,7 +4725,7 @@ if(scanOrigin){
    $('aChips').append(b)
   }
   pane.dataset.level=mode;tabs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.fl===mode)))
-  $('aFoot').textContent='拖动平移　·　按住 Shift 拖动旋转'+'　·　滚轮缩放　·　点击标记放大　 /　尺寸与门位为估算'
+  $('aFoot').textContent=mode==='1'?'点击蓝线放大沿途细节　·　拖动平移　·　滚轮缩放　·　位置仅供参考':'拖动平移　·　按住 Shift 拖动旋转'+'　·　滚轮缩放　·　点击标记放大　 /　尺寸与门位为估算'
   if(keepAngle){zoomA=1;ox=oy=0;updateAngleButton();paint()}else home()
   if(track)commit();else syncBack()
  }
@@ -3938,6 +4737,8 @@ if(scanOrigin){
   updateAngleButton();paint()
  }
  function frame(){
+  if(trip)return tripFrame()
+  if(mode==="1")return siteFrame()
   if(room){
    const [x,z]=room.site;
    return [[x+(x<158?5:x>169?-5:0),z,compact()?36:51,31,+mode]]
@@ -3945,7 +4746,7 @@ if(scanOrigin){
   if(part&&frames[part]?.[1])return [[...frames[part][1],+mode]]
   const dorm=f=>[163.45,f===4?236:224,45,f===4?134:110,f];
   const fourth=[[-23.5,131,39,52,4],[50,55,105,119,4],[68,132,204,45,4],[50,181,104,62,4],[25,290,108,58,4],dorm(4)];
-  if(mode==='all')return [...(part==='stack'?[dorm(4)]:fourth),dorm(6),dorm(3)]
+  if(mode==='all')return [...(part==='stack'?[dorm(4)]:[...fourth,[gx(112),gz(137),418,398,1]]),dorm(6),dorm(3)]
   return mode==='4'?fourth:[dorm(+mode)]
  }
  function project(x,z,f,y=1){
@@ -3964,7 +4765,7 @@ if(scanOrigin){
    let p=center(x,z,f),rx=(Math.abs(c)*dx+Math.abs(s)*dz)/2,ry=v*(Math.abs(s)*dx+Math.abs(c)*dz)/2;
    l=Math.min(l,p.dot(right)-rx);r=Math.max(r,p.dot(right)+rx);b=Math.min(b,p.dot(up)-ry-k*(part==='gate'?8:1));t=Math.max(t,p.dot(up)+ry+k*(part==='gate'?9:5));
   }
-  const left=compact()?10:301,rightPad=compact()?(mode==='all'?41:part==='office'||part==='explore'||part==='share'?51:17):59,pad=compact()?18:53;
+  const left=compact()?10:301,rightPad=compact()?(trip?53:mode==='1'&&h<475?54:mode==='all'?41:part==='office'||part==='explore'||part==='share'?51:17):59,pad=compact()?(trip||mode==='1'&&!gFocus?Math.min(h*.16,43):18):53;
   unitA=Math.min(Math.max(50,w-left-rightPad)/(r-l),Math.max(50,h-pad*2)/(t-b))*zoomA;
   target.copy(right).multiplyScalar((r+l)/2).addScaledVector(up,(t+b)/2)
   camera.position.set(s*k*590,v*590,c*k*590).add(target);camera.up.copy(up);camera.lookAt(target);
@@ -3984,11 +4785,12 @@ if(scanOrigin){
   }
   function pin(x,z,f,text,click,kind='',color=palette[f],height=1,shift=0){
    let [px,py]=project(x,z,f,height);py+=shift;
-   if(px<0||py<0||px>w||py>h)return
+   if(px<0||px>w||py<(mode==='1'?-32:0)||py>h+(mode==='1'?32:0))return
    let el=document.createElement('button');el.textContent=text;el.className='aPin '+kind;el.style.setProperty('--col',color);el.onclick=e=>{if(!e.detail)click()};pins.append(el);
    const a=el.offsetWidth/2,b=el.offsetHeight/2;
-   for(let dy of kind.includes('big')?[0,-24,25,-50,52]:[0]){
-    let X=Math.max(a+5,Math.min(w-a-5,px)),Y=Math.max(b+4,Math.min(h-b-4,py+dy))
+   const spread=trip&&kind.includes('big')
+   for(let [dX,dy] of spread?[[0,0],[0,-2*shift],[-a-15,-shift],[a+15,-shift],[0,27*Math.sign(shift)],[0,-2*shift-27*Math.sign(shift)],[-a-14,0],[a+14,0]]:(kind.includes('big')?(mode==='1'?[0,-Math.sign(shift)*64,Math.sign(shift)*25,-Math.sign(shift)*90]:[0,-24,25,-50,52]):[0]).map(d=>[0,d])){
+    let X=Math.max(a+5,Math.min(w-a-5,px+dX)),Y=Math.max(b+4,Math.min(h-b-4,py+dy))
     const [tl,tt,tr,tb]=boxes[0]
     if(kind.includes('big')&&X+a+4>tl&&Y+b+3>tt&&Y-b-3<tb&&tl-a-5>px-56)X=tl-a-5
     const pad=kind==='num'?0:2
@@ -3997,7 +4799,10 @@ if(scanOrigin){
    }
    el.remove()
   }
+  if(trip)return tripLabels(pin,boxes)
+  if(mode==='1')return siteLabels(pin,boxes)
   if(!orbit.hidden||!atlasTags)return;
+  if(mode==='all'&&!part)pin(gx(112),gz(177),1,'1F · 园区入口',()=>pickSite(),'big')
   if(mode==='all'){
    for(let f of [6,4,3])pin(163.45,232,f,f+'F · '+(f===4?'住宿区':'宿舍'),()=>configure(f,f===4?'dorm':''),'big',palette[f],5,-9)
    if(part!=='stack'){
@@ -4045,7 +4850,7 @@ if(scanOrigin){
  function guide(id){
   const track=!restoring&&cursor>=0;if(track)saveHere()
   setOrbit(false);isolateSpace('');inertGuide(false);input.blur();
-  pane.hidden=true;window.atlasActive=false;map.prepend(canvas);root.visible=batchRoot.visible=true;axis.visible=towers[3].visible=towers[6].visible=false;
+  ground.visible=links.visible=false;pane.hidden=true;window.atlasActive=false;map.prepend(canvas);root.visible=batchRoot.visible=true;axis.visible=towers[3].visible=towers[6].visible=false;
   renderer.shadowMap.enabled=true;renderer.shadowMap.needsUpdate=true;setEscDetail(false);pts.clear();touch.clear()
   if(id){
    const api=window.mapNav;window.mapNav=null;
@@ -4071,8 +4876,12 @@ if(scanOrigin){
   }finally{restoring=false}
   commit()
  }
- $('toGuide').onclick=()=>guide(part==='gate'?'stairs4':mode==='4'&&regions[part]?part:mode==='4'&&meal.includes(part)?'food':(mode==='all'||mode==='4')&&!part&&!room?'all':'dorm')
- tabs.forEach(b=>b.onclick=()=>configure(b.dataset.fl))
+ $('toGuide').onclick=()=>guide(mode==='1'?'all':part==='gate'?'stairs4':mode==='4'&&regions[part]?part:mode==='4'&&meal.includes(part)?'food':(mode==='all'||mode==='4')&&!part&&!room?'all':'dorm')
+ tabs.forEach(b=>b.onclick=()=>{
+  if(trip){const i=b.dataset.fl==='all'?'all':trip.legs.findIndex(l=>String(l.f)===b.dataset.fl);tripSwitch(i==='all'&&trip.legs.length===1?0:i);return}
+  if(b.dataset.fl==='1'&&gRoute.length)pickSite()
+  else configure(b.dataset.fl)
+ })
  // A fast tap after a map fling may not generate a compatibility click on mobile.
  const angleToggle=$('aAngle');
  angleToggle.onclick=()=>{setOrbit(orbit.hidden);paint()};
@@ -4126,10 +4935,12 @@ if(scanOrigin){
    if(gesture.button){const btn=gesture.button;gesture=null;btn.click();return}
    if(!orbit.hidden){gesture=null;return}
    const rect=view.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;
+   if(trip){tripTap(x,y);gesture=null;return}
    if(mode==='all'){
     const ray=new THREE.Raycaster();ray.layers.mask=camera.layers.mask;ray.setFromCamera({x:x/w*2-1,y:1-y/h*2},camera)
-    const hit=ray.intersectObjects([towers[6],towers[3],batchRoot,root],true).find(({object})=>object.visible&&object.parent.visible)
+    const hit=ray.intersectObjects([towers[6],towers[3],batchRoot,root,ground],true).find(({object})=>object.visible&&object.parent.visible)
     if(hit){
+     if(hit.object.parent===ground){pickSite();return}
      const f=hit.object.parent===towers[6]?6:hit.object.parent===towers[3]?3:4
      const choice=({Office:'office',SouthPassage:'passage',Escalators:'gate',Skywalk:'bridge',RoundGallery:'round4',ParcelAndLounge:'parcel4',DiningHall:'food',Residence:'dorm'})[hit.object.userData.space]
      configure(f,f!==4?'':choice||'');return
@@ -4140,6 +4951,12 @@ if(scanOrigin){
     const hit=ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),-.2),new THREE.Vector3())
     if(hit){
      const xx=hit.x+50,zz=hit.z+57;
+     if(mode==='1'){
+      const x1=xx/kx+89.6,z1=zz/kz+37
+      const key=x1>89&&x1<103&&z1>125&&z1<150?'coffee':x1>126&&x1<142&&z1>99&&z1<104?'moving':Object.keys(stops).find(k=>Math.hypot(stops[k][1]-x1,stops[k][2]-z1)<4)
+      if(key!==gFrom.value&&key!==siteStop(gTo.value)&&tapRoute(x,y))return
+      if(key){if(['street','south'].includes(key))pickSite(key,gTo.value,'start');else chooseSpot(key);return}
+     }else{
      const area=areaAt(xx,zz,'all')
      const targetArea=area&&({2:'office',3:'bridge',4:'round4',5:'parcel4',6:'gate',7:'passage',8:'food',10:'dorm',11:'kitchen'})[area[1]]
      if(part==='office'&&xx>=0&&xx<=100&&zz>=0&&zz<=112&&!(xx>westEdge&&xx<eastEdge&&zz>northEdge&&zz<southEdge)){
@@ -4157,6 +4974,7 @@ if(scanOrigin){
       if(Math.abs(zz-233)<6&&part!=='lift'){configure(mode,'lift');return}
      }
     }
+    }
     // Leave empty space inert. Double tap to zoom at an arbitrary point.
     const now=performance.now()
     if(lastTap&&now-lastTap.t<340&&Math.hypot(lastTap.x-x,lastTap.y-y)<26){lastTap=null;scale(1.6,x,y)}
@@ -4171,14 +4989,40 @@ if(scanOrigin){
    if(e.key==='Escape'&&!end&&!focus&&!document.body.matches('.expanded,.settingsOpen')&&cursor>0&&!['INPUT','SELECT'].includes(e.target.tagName)){e.stopPropagation();back()}
    return
   }
+  if(gPicker.open&&e.key!=='Escape')return
   e.stopPropagation();if(e.key==='Escape'){
+   if(gPicker.open){gPicker.close();return}
    if(picker.open){picker.close();return}
    if(!orbit.hidden){setOrbit(false);paint();return}
    if(document.activeElement===input){input.blur();return}
    back()
   }},true)
- if(!scanOrigin&&!scanParams.has('view')&&!scanParams.has('guide')){
-  const f=scanParams.get('floor');open(['3','4','6'].includes(f)?f:'all')
+ const qa=scanParams.get('from'),qb=scanParams.get('to')
+ const gate=['street','south'].includes(qa),origin=byId.get(qa),dest=byId.get(qb)
+ const scannedRoom=apartmentDoors.find(o=>o.n===qa)
+ const simpleGate=gate&&!scanParams.has('trip')&&(qb==='entry'||dest?.floor===1&&!['street','south'].includes(qb))
+ const badOrigin=qa!==null&&!origin&&!scanOrigin
+ const badDest=qb!==null&&!dest&&!scanPlace('to')
+ if(badOrigin||badDest||origin&&qa===qb){
+  open('all')
+  const same=origin&&qa===qb
+  chooseTrip(origin?'to':'from',origin?qa:'',dest&&!same?qb:'',!origin&&!!dest)
+  $('gPicker').querySelector('strong').textContent=same?'起终点相同，请换目的地':badOrigin?'起点未识别，请选择':'目的地未识别，请选择'
+ }else if(simpleGate)open('1',siteKey(qa,qb,''))
+ else if(qa!==qb&&origin&&dest&&(scanParams.has('trip')||origin.floor!==4||dest.floor!==4||scannedRoom||apartmentDoors.some(o=>o.n===qb)||!scanOrigin)){
+  open(origin.floor,crossPart(qa,qb,0))
+ }else if(scannedRoom){
+  open(scannedRoom.f,'',scannedRoom)
+ }else if(origin&&!scanOrigin&&!gate){
+  if(origin.floor===1)open('1',crossPart(qa,'entry',0))
+  else open(origin.floor,'lift')
+ }else if(!origin&&!scanOrigin&&dest&&dest.floor!==1&&qb!=='entry'&&!scanParams.has('view')&&!scanParams.has('guide')){
+  open('1',crossPart('street',qb,0))
+ }else if(!scanOrigin&&!scanParams.has('view')&&!scanParams.has('guide')){
+  const requested=scanParams.get('floor'),f=['1','3','4','6','all'].includes(requested)?requested:'1'
+  const from=['street','south'].includes(scanParams.get('from'))?scanParams.get('from'):'street'
+  const to=sitePlaces.find(p=>p.id===scanParams.get('to'))?.id||'entry'
+  open(f,f==='1'?siteKey(from,to,''):'')
  }
  commit()
 })();
